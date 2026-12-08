@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DREAM FOCUS PROJECTORS - Madurai</title>
+    <title>DREAM FOCUS PROJECTORS - Madurai | Optical Cinema Studio</title>
 
     <!-- ==========================================
          START: GOOGLE ADS GLOBAL TRACKING ENGINE
@@ -20,89 +20,91 @@
          END: GOOGLE ADS GLOBAL TRACKING ENGINE
          ========================================== -->
 
-    <!-- Google Fonts: Syne (Avant-Garde Display), Plus Jakarta Sans (UI), JetBrains Mono (Optical Telemetry), Noto Sans Tamil -->
+    <!-- Google Fonts: Outfit, Space Grotesk, JetBrains Mono, Noto Sans Tamil & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Tamil:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Tamil:wght@500;700;800&family=Outfit:wght@600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS CDN & Config -->
+    <!-- Tailwind CSS CDN & Custom Optical Design Tokens -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
             colors: {
-              obsidian: '#040507',
-              aluminum: '#0B0E14',
-              xenon: '#F5A623',
-              xenonLight: '#FFD166',
-              laserCyan: '#00E5FF',
+              obsidian: '#04060b',
+              gunmetal: '#0d1320',
+              xenon: '#f59e0b',
+              xenonBright: '#fbbf24',
+              prismCyan: '#22d3ee',
+              prismMagenta: '#e879f9',
             },
             fontFamily: {
-              display: ['"Syne"', 'sans-serif'],
-              sans: ['"Plus Jakarta Sans"', '"Noto Sans Tamil"', 'sans-serif'],
+              display: ['"Outfit"', '"Space Grotesk"', 'sans-serif'],
+              grotesk: ['"Space Grotesk"', 'sans-serif'],
+              sans: ['"Inter"', '"Noto Sans Tamil"', 'sans-serif'],
+              tamil: ['"Noto Sans Tamil"', '"Inter"', 'sans-serif'],
               mono: ['"JetBrains Mono"', 'monospace'],
-              tamil: ['"Noto Sans Tamil"', '"Plus Jakarta Sans"', 'sans-serif'],
             }
           }
         }
       };
     </script>
 
-    <!-- FontAwesome 6.4.0 Vector Graphics Icons -->
+    <!-- FontAwesome 6.4.0 Vector Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Bespoke Optical Cinema Studio Styles -->
+    <!-- Unified Optical Cinema Studio Styles (Identical Visual System for Mobile & Desktop) -->
     <style>
         :root {
-            --obsidian: #040507;
-            --aluminum: #0B0E14;
-            --xenon: #F5A623;
-            --xenon-light: #FFD166;
-            --laser-cyan: #00E5FF;
+            --obsidian: #04060b;
+            --gunmetal: #0d1320;
+            --xenon: #f59e0b;
+            --xenon-bright: #fbbf24;
+            --prism-cyan: #22d3ee;
+            --prism-magenta: #e879f9;
         }
 
         html, body {
             background-color: var(--obsidian);
-            color: #F1F5F9;
+            color: #f1f5f9;
             overflow-x: hidden;
             max-width: 100vw;
         }
 
-        /* Subtle film-grain optical texture overlay */
-        .film-grain::before {
+        /* Subtle Cinema Film-Grain Overlay */
+        .cinema-grain::before {
             content: "";
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 60;
-            opacity: 0.025;
-            background-image: radial-gradient(rgba(255,255,255,0.6) 0.5px, transparent 0.5px);
+            opacity: 0.024;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.5px, transparent 0.5px);
             background-size: 3px 3px;
         }
 
-        /* 35mm Filmstrip Perforated Marquee */
-        .filmstrip-bar {
-            background: #07090D;
-            border-top: 1px solid rgba(245, 166, 35, 0.25);
-            border-bottom: 1px solid rgba(245, 166, 35, 0.25);
+        /* 1. UNIFIED 35MM CINEMA FILMSTRIP TICKER */
+        .filmstrip-shell {
+            background: #060910;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.28);
             position: relative;
         }
 
-        .film-sprockets {
+        .film-perforations {
             height: 5px;
             width: 100%;
             background-image: repeating-linear-gradient(
                 90deg,
                 transparent 0px,
                 transparent 10px,
-                rgba(245, 166, 35, 0.35) 10px,
-                rgba(245, 166, 35, 0.35) 18px
+                rgba(245, 158, 11, 0.35) 10px,
+                rgba(245, 158, 11, 0.35) 18px
             );
-            opacity: 0.7;
+            opacity: 0.75;
         }
 
-        @keyframes filmScroll {
+        @keyframes cinemaReelScroll {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
         }
@@ -110,93 +112,136 @@
         .filmstrip-track {
             display: inline-flex;
             white-space: nowrap;
-            animation: filmScroll 28s linear infinite;
+            animation: cinemaReelScroll 26s linear infinite;
         }
 
         .filmstrip-track:hover {
             animation-play-state: paused;
         }
 
-        /* Prismatic RGB Optical Headline Shimmer */
-        @keyframes opticalPrism {
+        /* Metallic Gold + 3LCD Prism Shimmer Headline */
+        @keyframes goldPrismShine {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
-        .prismatic-title {
+        .optical-hero-title {
+            font-size: clamp(2.15rem, 6.4vw, 4.6rem);
+            line-height: 1.03;
             background: linear-gradient(
-                110deg,
-                #FFFFFF 0%,
-                #E2E8F0 24%,
-                #FFD166 44%,
-                #F5A623 50%,
-                #00E5FF 56%,
-                #FFFFFF 76%,
-                #FFFFFF 100%
+                115deg,
+                #ffffff 0%,
+                #fef3c7 22%,
+                #fbbf24 44%,
+                #f59e0b 50%,
+                #22d3ee 56%,
+                #e879f9 60%,
+                #ffffff 78%,
+                #ffffff 100%
             );
             background-size: 240% auto;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            animation: opticalPrism 7s ease-in-out infinite;
+            animation: goldPrismShine 6.5s ease-in-out infinite;
             text-shadow:
-                -1px 0 rgba(0, 229, 255, 0.18),
-                1px 0 rgba(245, 166, 35, 0.22);
+                -1px 0 rgba(34, 211, 238, 0.16),
+                1px 0 rgba(232, 121, 249, 0.16);
         }
 
-        /* Focus Ring Optical Blur Target */
-        #focusTarget {
-            transition: filter 0.18s ease-out, opacity 0.25s ease;
-            will-change: filter;
+        .fluid-section-title {
+            font-size: clamp(1.7rem, 4.2vw, 2.85rem);
+            line-height: 1.1;
         }
 
-        /* Anodized Aluminum Studio Cards */
-        .studio-card {
-            background: linear-gradient(160deg, rgba(16, 21, 31, 0.92) 0%, rgba(9, 12, 18, 0.96) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+        /* Spinning DLP RGB Color-Wheel Micro Indicator */
+        @keyframes spinColorWheel {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .dlp-wheel {
+            background: conic-gradient(
+                #ef4444 0deg 90deg,
+                #22c55e 90deg 180deg,
+                #3b82f6 180deg 270deg,
+                #fbbf24 270deg 360deg
+            );
+            animation: spinColorWheel 1.4s linear infinite;
+        }
+
+        .dlp-wheel.shutter-closed {
+            animation-play-state: paused;
+            opacity: 0.25;
+        }
+
+        /* Optical Focus Target */
+        #focusProjectionZone {
+            transition: filter 0.16s ease-out, opacity 0.35s ease;
+            will-change: filter, opacity;
+        }
+
+        /* Optical SMPTE / Keystone Alignment Test Pattern Grid */
+        .keystone-grid-overlay {
+            background-image:
+                linear-gradient(to right, rgba(34, 211, 238, 0.16) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(34, 211, 238, 0.16) 1px, transparent 1px),
+                radial-gradient(circle at center, transparent 0%, transparent 28%, rgba(245, 158, 11, 0.22) 28.4%, transparent 29%),
+                radial-gradient(circle at center, transparent 0%, transparent 48%, rgba(232, 121, 249, 0.18) 48.4%, transparent 49%);
+            background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
+            background-position: center center;
+        }
+
+        /* Unified Optical Glass Module Card */
+        .optical-card {
+            background: linear-gradient(160deg, rgba(16, 23, 38, 0.92) 0%, rgba(9, 13, 22, 0.96) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.25s ease;
             position: relative;
         }
 
-        .studio-card:hover {
-            border-color: rgba(245, 166, 35, 0.45);
-            box-shadow: 0 24px 55px -18px rgba(245, 166, 35, 0.16), inset 0 1px 0 rgba(255, 209, 102, 0.14);
+        .optical-card:hover {
+            border-color: rgba(245, 158, 11, 0.48);
+            box-shadow: 0 22px 50px -18px rgba(245, 158, 11, 0.18), inset 0 1px 0 rgba(251, 191, 36, 0.15);
         }
 
-        /* Viewfinder Optical Corner Reticles */
-        .reticle-box::before,
-        .reticle-box::after {
+        /* Optical Viewfinder Corner Reticles */
+        .reticle-frame::before,
+        .reticle-frame::after {
             content: "";
             position: absolute;
-            width: 14px;
-            height: 14px;
+            width: 13px;
+            height: 13px;
             pointer-events: none;
-            transition: border-color 0.3s ease;
+            transition: border-color 0.25s ease;
         }
-        .reticle-box::before {
-            top: 10px;
-            left: 10px;
-            border-top: 2px solid rgba(245, 166, 35, 0.5);
-            border-left: 2px solid rgba(245, 166, 35, 0.5);
+
+        .reticle-frame::before {
+            top: 9px;
+            left: 9px;
+            border-top: 2px solid rgba(245, 158, 11, 0.52);
+            border-left: 2px solid rgba(245, 158, 11, 0.52);
             border-top-left-radius: 3px;
         }
-        .reticle-box::after {
-            bottom: 10px;
-            right: 10px;
-            border-bottom: 2px solid rgba(0, 229, 255, 0.45);
-            border-right: 2px solid rgba(0, 229, 255, 0.45);
+
+        .reticle-frame::after {
+            bottom: 9px;
+            right: 9px;
+            border-bottom: 2px solid rgba(34, 211, 238, 0.48);
+            border-right: 2px solid rgba(34, 211, 238, 0.48);
             border-bottom-right-radius: 3px;
         }
-        .reticle-box:hover::before { border-color: #FFD166; }
-        .reticle-box:hover::after { border-color: #00E5FF; }
 
-        /* Precision Custom Range Sliders (Focus Ring & Throw Distance) */
+        .reticle-frame:hover::before { border-color: #fbbf24; }
+        .reticle-frame:hover::after { border-color: #22d3ee; }
+
+        /* Precision Range Sliders (Unified Touch & Mouse) */
         input[type="range"].optical-slider {
             -webkit-appearance: none;
             appearance: none;
-            background: linear-gradient(90deg, rgba(0, 229, 255, 0.28), rgba(245, 166, 35, 0.65));
+            background: linear-gradient(90deg, rgba(34, 211, 238, 0.3), rgba(245, 158, 11, 0.72), rgba(232, 121, 249, 0.45));
             height: 6px;
             border-radius: 999px;
             outline: none;
@@ -208,448 +253,457 @@
             width: 22px;
             height: 22px;
             border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #FFFBEB, #F5A623 65%, #92400E 100%);
-            border: 2px solid #040507;
-            box-shadow: 0 0 14px rgba(245, 166, 35, 0.8);
+            background: radial-gradient(circle at 35% 35%, #fffbeb, #f59e0b 62%, #78350f 100%);
+            border: 2px solid #04060b;
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.85);
             cursor: pointer;
             transition: transform 0.15s ease;
         }
 
         input[type="range"].optical-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.15);
+            transform: scale(1.14);
         }
 
         input[type="range"].optical-slider::-moz-range-thumb {
             width: 22px;
             height: 22px;
             border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #FFFBEB, #F5A623 65%, #92400E 100%);
-            border: 2px solid #040507;
-            box-shadow: 0 0 14px rgba(245, 166, 35, 0.8);
+            background: radial-gradient(circle at 35% 35%, #fffbeb, #f59e0b 62%, #78350f 100%);
+            border: 2px solid #04060b;
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.85);
             cursor: pointer;
         }
 
-        /* Motorized Screen Glow Backdrop */
-        .screen-ambient-glow {
+        /* Motorized Cinema Screen Ambient Backlighting */
+        .cinema-screen-glow {
             box-shadow:
-                0 0 40px rgba(245, 166, 35, 0.22),
-                0 0 85px rgba(0, 229, 255, 0.12),
-                0 25px 50px -12px rgba(0, 0, 0, 0.9);
+                0 0 42px rgba(245, 158, 11, 0.24),
+                0 0 90px rgba(34, 211, 238, 0.14),
+                0 28px 55px -16px rgba(0, 0, 0, 0.92);
         }
 
-        /* Xenon Boost Hero Mode */
-        body.xenon-boost #heroSection {
-            background: radial-gradient(ellipse 85% 65% at 50% 8%, rgba(245, 166, 35, 0.22) 0%, rgba(0, 229, 255, 0.07) 42%, #040507 82%);
+        /* Subtle Top Beam Sheen on Motorized Screen */
+        .screen-beam-sheen {
+            background: radial-gradient(ellipse 65% 35% at 50% 0%, rgba(251, 191, 36, 0.24), transparent 72%);
         }
 
-        /* Map Dark-Cinema Styling */
-        .cinema-map {
-            filter: grayscale(20%) contrast(1.06) brightness(0.92);
-            transition: filter 0.3s ease;
-        }
-        .cinema-map:hover {
-            filter: grayscale(0%) contrast(1.02) brightness(1);
+        /* Floating Dock Glow */
+        @keyframes fabPulse {
+            0%, 100% { box-shadow: 0 0 16px rgba(245, 158, 11, 0.35); }
+            50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.72); }
         }
 
-        /* Form Highlight Flash when Pre-filled by Diagnostic Lab */
-        @keyframes fieldPulse {
-            0% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.65); border-color: #00E5FF; }
-            50% { box-shadow: 0 0 0 6px rgba(0, 229, 255, 0); border-color: #FFD166; }
-            100% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0); }
+        .fab-glow {
+            animation: fabPulse 2.6s infinite;
         }
+
+        /* Field Sync Highlight for Repair Lab */
+        @keyframes syncFlash {
+            0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.7); border-color: #22d3ee; }
+            50% { box-shadow: 0 0 0 6px rgba(34, 211, 238, 0); border-color: #fbbf24; }
+            100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+        }
+
         .field-synced {
-            animation: fieldPulse 0.9s ease-out;
+            animation: syncFlash 0.85s ease-out;
         }
 
-        /* Subtle 3D Tilt perspective container */
-        .tilt-card {
+        /* Hide Scrollbar for Horizontal Nav Pill Strip on Very Small Phones */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* 3D Tilt Cards */
+        .tilt-module {
             transform-style: preserve-3d;
             will-change: transform;
         }
-
-        /* Floating Dock Pulse */
-        @keyframes dockPulse {
-            0%, 100% { box-shadow: 0 0 18px rgba(245, 166, 35, 0.32); }
-            50% { box-shadow: 0 0 28px rgba(245, 166, 35, 0.68); }
-        }
-        .dock-glow {
-            animation: dockPulse 2.8s infinite;
-        }
     </style>
 </head>
-<body class="bg-obsidian text-slate-100 font-sans antialiased selection:bg-xenon selection:text-obsidian film-grain overflow-x-hidden">
+<body class="bg-obsidian text-slate-100 font-sans antialiased selection:bg-xenon selection:text-obsidian cinema-grain overflow-x-hidden">
 
     <!-- ==========================================
-         1. 35MM CINEMA FILMSTRIP TELEMETRY MARQUEE
+         1. UNIFIED 35MM CINEMA FILMSTRIP TICKER
+         (Identical Component Across Mobile & Desktop)
          ========================================== -->
-    <div class="filmstrip-bar w-full overflow-hidden z-50">
-        <div class="film-sprockets"></div>
+    <div class="filmstrip-shell w-full overflow-hidden z-50">
+        <div class="film-perforations"></div>
         <div class="py-1.5 overflow-hidden flex items-center">
             <div class="filmstrip-track font-mono text-[11px] sm:text-xs tracking-wide">
-                <!-- Segment A -->
-                <div class="inline-flex items-center px-5 gap-2">
-                    <span class="px-2 py-0.5 rounded bg-xenon/20 border border-xenon/50 text-xenonLight font-bold uppercase text-[10px]">🔥 MADURAI SPECIAL</span>
-                    <span class="text-slate-200">Up to <strong class="text-xenonLight">20% OFF</strong> on Pre-Owned Projectors</span>
+                <!-- Loop Track A -->
+                <div class="inline-flex items-center px-4 sm:px-6 gap-2">
+                    <span class="px-2 py-0.5 rounded bg-xenon/20 border border-xenon/50 text-xenonBright font-bold uppercase text-[10px]">🔥 MADURAI SPECIAL</span>
+                    <span class="text-slate-200">Up to <strong class="text-xenonBright">20% OFF</strong> on Pre-Owned Projectors</span>
                 </div>
                 <span class="text-slate-700">///</span>
-                <div class="inline-flex items-center px-5 gap-2">
-                    <span class="px-2 py-0.5 rounded bg-laserCyan/15 border border-laserCyan/40 text-laserCyan font-bold uppercase text-[10px]">🎁 FREE KIT</span>
-                    <span class="text-slate-200">Original Remote + High-Quality Power Cable Free</span>
+                <div class="inline-flex items-center px-4 sm:px-6 gap-2">
+                    <span class="px-2 py-0.5 rounded bg-prismCyan/15 border border-prismCyan/45 text-prismCyan font-bold uppercase text-[10px]">🎁 FREE ACCESSORIES</span>
+                    <span class="text-slate-200">Original Remote + Power Cable Free</span>
                 </div>
                 <span class="text-slate-700">///</span>
-                <div class="inline-flex items-center px-5 gap-2">
-                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-bold uppercase text-[10px]">🛠️ REPAIR LAB</span>
-                    <span class="text-slate-200">Free Diagnostic Checkup &amp; Testing for All Brands</span>
+                <div class="inline-flex items-center px-4 sm:px-6 gap-2">
+                    <span class="px-2 py-0.5 rounded bg-prismMagenta/15 border border-prismMagenta/45 text-prismMagenta font-bold uppercase text-[10px]">🛠️ REPAIR PROMO</span>
+                    <span class="text-slate-200">Free Diagnostic Checkup for All Brands</span>
                 </div>
                 <span class="text-slate-700">///</span>
-                <div class="inline-flex items-center px-5 gap-2">
-                    <span class="px-2 py-0.5 rounded bg-white/10 border border-white/25 text-white font-bold uppercase text-[10px]">📞 DIRECT LINE</span>
-                    <span class="text-xenonLight font-bold">+91 85085 50847</span>
+                <div class="inline-flex items-center px-4 sm:px-6 gap-2">
+                    <span class="px-2 py-0.5 rounded bg-white/10 border border-white/25 text-white font-bold uppercase text-[10px]">📞 DIRECT</span>
+                    <span class="text-xenonBright font-bold">+91 85085 50847</span>
                 </div>
                 <span class="text-slate-700">///</span>
 
-                <!-- Duplicate Segment B for Seamless Loop -->
-                <div class="inline-flex items-center px-5 gap-2">
-                    <span class="px-2 py-0.5 rounded bg-xenon/20 border border-xenon/50 text-xenonLight font-bold uppercase text-[10px]">🔥 MADURAI SPECIAL</span>
-                    <span class="text-slate-200">Up to <strong class="text-xenonLight">20% OFF</strong> on Pre-Owned Projectors</span>
+                <!-- Loop Track B (Seamless Continuous Scroll) -->
+                <div class="inline-flex items-center px-4 sm:px-6 gap-2">
+                    <span class="px-2 py-0.5 rounded bg-xenon/20 border border-xenon/50 text-xenonBright font-bold uppercase text-[10px]">🔥 MADURAI SPECIAL</span>
+                    <span class="text-slate-200">Up to <strong class="text-xenonBright">20% OFF</strong> on Pre-Owned Projectors</span>
                 </div>
                 <span class="text-slate-700">///</span>
-                <div class="inline-flex items-center px-5 gap-2">
-                    <span class="px-2 py-0.5 rounded bg-laserCyan/15 border border-laserCyan/40 text-laserCyan font-bold uppercase text-[10px]">🎁 FREE KIT</span>
-                    <span class="text-slate-200">Original Remote + High-Quality Power Cable Free</span>
+                <div class="inline-flex items-center px-4 sm:px-6 gap-2">
+                    <span class="px-2 py-0.5 rounded bg-prismCyan/15 border border-prismCyan/45 text-prismCyan font-bold uppercase text-[10px]">🎁 FREE ACCESSORIES</span>
+                    <span class="text-slate-200">Original Remote + Power Cable Free</span>
                 </div>
                 <span class="text-slate-700">///</span>
-                <div class="inline-flex items-center px-5 gap-2">
-                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-bold uppercase text-[10px]">🛠️ REPAIR LAB</span>
-                    <span class="text-slate-200">Free Diagnostic Checkup &amp; Testing for All Brands</span>
+                <div class="inline-flex items-center px-4 sm:px-6 gap-2">
+                    <span class="px-2 py-0.5 rounded bg-prismMagenta/15 border border-prismMagenta/45 text-prismMagenta font-bold uppercase text-[10px]">🛠️ REPAIR PROMO</span>
+                    <span class="text-slate-200">Free Diagnostic Checkup for All Brands</span>
                 </div>
                 <span class="text-slate-700">///</span>
-                <div class="inline-flex items-center px-5 gap-2">
-                    <span class="px-2 py-0.5 rounded bg-white/10 border border-white/25 text-white font-bold uppercase text-[10px]">📞 DIRECT LINE</span>
-                    <span class="text-xenonLight font-bold">+91 85085 50847</span>
+                <div class="inline-flex items-center px-4 sm:px-6 gap-2">
+                    <span class="px-2 py-0.5 rounded bg-white/10 border border-white/25 text-white font-bold uppercase text-[10px]">📞 DIRECT</span>
+                    <span class="text-xenonBright font-bold">+91 85085 50847</span>
                 </div>
                 <span class="text-slate-700">///</span>
             </div>
         </div>
-        <div class="film-sprockets"></div>
+        <div class="film-perforations"></div>
     </div>
 
     <!-- ==========================================
-         2. FLOATING GLASS OPTICAL HUD NAVBAR
+         2. UNIFIED FLOATING OPTICAL HUD NAVBAR
+         (Single Cohesive Glass Pill for Mobile & Desktop)
          ========================================== -->
-    <header class="sticky top-2.5 z-40 px-3 sm:px-6 mt-2.5">
-        <div class="max-w-6xl mx-auto bg-aluminum/80 backdrop-blur-xl border border-white/10 rounded-full px-3.5 sm:px-6 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.75)] flex items-center justify-between gap-2">
-            <!-- Brand Optical-Aperture SVG Emblem -->
-            <a href="#" class="flex items-center gap-2.5 group shrink-0">
-                <div class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-obsidian border border-xenon/50 flex items-center justify-center shadow-[0_0_16px_rgba(245,166,35,0.28)] group-hover:border-laserCyan transition-colors">
-                    <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <circle cx="20" cy="20" r="17" stroke="#F5A623" stroke-width="1.5" stroke-dasharray="4 3"/>
-                        <circle cx="20" cy="20" r="11" stroke="#00E5FF" stroke-width="1.4" opacity="0.85"/>
-                        <circle cx="20" cy="20" r="5" fill="#FFD166"/>
-                        <circle cx="18" cy="18" r="1.5" fill="#FFFFFF"/>
-                        <path d="M20 4V9M20 31V36M4 20H9M31 20H36" stroke="#F5A623" stroke-width="1.2" stroke-linecap="round"/>
-                    </svg>
-                </div>
-                <div class="leading-none">
-                    <div class="flex items-center gap-1.5">
-                        <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-white">DREAM FOCUS</span>
-                        <span class="hidden sm:inline-block font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-xenon/15 text-xenonLight border border-xenon/35">DFP</span>
+    <header class="sticky top-2 z-40 px-3 sm:px-4 mt-2.5">
+        <div class="max-w-5xl mx-auto bg-gunmetal/85 backdrop-blur-xl border border-white/12 rounded-2xl sm:rounded-full px-3 sm:px-5 py-2 shadow-[0_14px_40px_rgba(0,0,0,0.78)]">
+            <div class="flex items-center justify-between gap-2">
+                <!-- DFP Illuminated Lens Badge -->
+                <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="relative w-9 h-9 rounded-full bg-obsidian border border-xenon/60 flex items-center justify-center shadow-[0_0_16px_rgba(245,158,11,0.32)] group-hover:border-prismCyan transition-colors">
+                        <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                            <circle cx="20" cy="20" r="16.5" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+                            <circle cx="20" cy="20" r="11" stroke="#22d3ee" stroke-width="1.3" opacity="0.85"/>
+                            <circle cx="20" cy="20" r="5" fill="#fbbf24"/>
+                            <circle cx="18" cy="18" r="1.5" fill="#ffffff"/>
+                        </svg>
                     </div>
-                    <span class="font-mono text-[9px] sm:text-[10px] text-slate-400 tracking-[0.22em] uppercase block mt-0.5">Madurai Optics</span>
+                    <div class="leading-none">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-white">DREAM FOCUS</span>
+                            <span class="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-xenon/15 text-xenonBright border border-xenon/40">DFP</span>
+                        </div>
+                        <span class="font-mono text-[9px] text-slate-400 tracking-[0.2em] uppercase block mt-0.5">Madurai Optics</span>
+                    </div>
+                </a>
+
+                <!-- Unified Action Controls (Map Pin + Call + WhatsApp) -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <a href="https://maps.app.goo.gl/d5fc45vZexKw7U2k6?g_st=ac" target="_blank" rel="noopener noreferrer" title="Exact Shop Location in Madurai" aria-label="Open Exact Shop Location in Google Maps" class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-obsidian/90 hover:bg-xenon/20 border border-xenon/45 text-xenonBright transition-all">
+                        <i class="fas fa-location-dot text-xs sm:text-sm"></i>
+                    </a>
+                    <a href="tel:+918508550847" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/12 text-slate-100 hover:text-xenonBright text-xs font-bold transition-all">
+                        <i class="fas fa-phone text-xenon text-[11px]"></i>
+                        <span class="font-mono hidden sm:inline">85085 50847</span>
+                        <span class="sm:hidden">Call</span>
+                    </a>
+                    <a href="https://wa.me/918508550847" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-xenon hover:bg-xenonBright text-obsidian text-xs font-extrabold transition-all shadow-[0_0_18px_rgba(245,158,11,0.38)]">
+                        <i class="fab fa-whatsapp text-sm"></i>
+                        <span>WhatsApp</span>
+                    </a>
                 </div>
-            </a>
-
-            <!-- Desktop HUD Links -->
-            <nav class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-widest text-slate-300">
-                <a href="#inventory" class="hover:text-xenonLight transition-colors">Catalog</a>
-                <a href="#simulator" class="hover:text-laserCyan transition-colors flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-laserCyan animate-pulse"></span>Simulator
-                </a>
-                <a href="#services" class="hover:text-xenonLight transition-colors">Repair Lab</a>
-                <a href="#contact" class="hover:text-xenonLight transition-colors">Location</a>
-            </nav>
-
-            <!-- Action Controls -->
-            <div class="flex items-center gap-2 shrink-0">
-                <a href="tel:+918508550847" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 hover:text-xenonLight text-xs font-bold transition-all">
-                    <i class="fas fa-phone text-xenon text-[11px]"></i>
-                    <span class="hidden lg:inline font-mono">85085 50847</span>
-                    <span class="lg:hidden">Call</span>
-                </a>
-                <a href="https://wa.me/918508550847" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-xenon hover:bg-xenonLight text-obsidian text-xs font-extrabold transition-all shadow-[0_0_20px_rgba(245,166,35,0.35)]">
-                    <i class="fab fa-whatsapp text-sm"></i>
-                    <span class="hidden sm:inline">WhatsApp</span>
-                </a>
             </div>
+
+            <!-- Unified Compact Jump Navigation Bar (Visible & Consistent on Both Mobile & Desktop) -->
+            <nav aria-label="Primary Optical Navigation" class="mt-2 pt-2 border-t border-white/10 flex items-center justify-start sm:justify-center gap-1.5 sm:gap-3 overflow-x-auto no-scrollbar font-mono text-[10px] sm:text-[11px] uppercase tracking-wider">
+                <a href="#inventory" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-xenon/20 text-slate-300 hover:text-xenonBright transition-colors shrink-0">Catalog</a>
+                <a href="#throw-lab" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-prismCyan/20 text-prismCyan transition-colors shrink-0 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-prismCyan animate-pulse"></span>Throw Lab
+                </a>
+                <a href="#ad-video" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-xenon/20 text-xenonBright transition-colors shrink-0">Ad Video</a>
+                <a href="#services" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-prismMagenta/20 text-slate-300 hover:text-prismMagenta transition-colors shrink-0">Repair</a>
+                <a href="#contact" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-xenon/20 text-slate-300 hover:text-xenonBright transition-colors shrink-0">Map</a>
+            </nav>
         </div>
     </header>
 
     <!-- ==========================================
-         3. LIVE VOLUMETRIC PROJECTOR BEAM HERO
+         3. HERO — LIVE PRECISION PROJECTOR CHASSIS
+            & VOLUMETRIC BEAM STAGE (UNIFIED)
          ========================================== -->
-    <section id="heroSection" class="relative min-h-[88vh] sm:min-h-[92vh] flex flex-col justify-between pt-3 pb-10 sm:pb-14 px-4 overflow-hidden border-b border-white/10">
+    <section id="heroStage" class="relative pt-4 pb-10 sm:pb-14 px-3 sm:px-4 overflow-hidden border-b border-white/10">
         <!-- Real-Time HTML5 Canvas Volumetric Light Beam & Dust Motes -->
-        <canvas id="projectorCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+        <canvas id="volumetricCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-        <!-- Top-Center Precision SVG Projector Lens Assembly -->
-        <div class="relative z-10 flex flex-col items-center">
-            <div class="w-48 sm:w-64 relative">
-                <svg viewBox="0 0 260 66" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-[0_12px_25px_rgba(245,166,35,0.3)]" aria-label="Precision Optical Projector Lens">
-                    <!-- Ceiling Bracket & Anodized Aluminum Chassis -->
-                    <rect x="30" y="0" width="200" height="34" rx="8" fill="url(#chassisGrad)" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
-                    <!-- Cooling Louvers -->
-                    <g stroke="#334155" stroke-width="1.5" stroke-linecap="round">
-                        <line x1="46" y1="10" x2="72" y2="10"/><line x1="46" y1="16" x2="72" y2="16"/><line x1="46" y1="22" x2="72" y2="22"/>
-                        <line x1="188" y1="10" x2="214" y2="10"/><line x1="188" y1="16" x2="214" y2="16"/><line x1="188" y1="22" x2="214" y2="22"/>
-                    </g>
-                    <!-- Status LEDs -->
-                    <circle cx="84" cy="16" r="2.2" fill="#00E5FF"/>
-                    <circle cx="176" cy="16" r="2.2" fill="#F5A623"/>
-                    <!-- Outer Optical Barrel -->
-                    <path d="M98 34H162L154 52H106L98 34Z" fill="#0F172A" stroke="#F5A623" stroke-opacity="0.5" stroke-width="1.2"/>
-                    <!-- Focus Knurling Ring -->
-                    <rect x="103" y="40" width="54" height="5" rx="2" fill="#1E293B" stroke="rgba(255,209,102,0.4)" stroke-width="0.8"/>
-                    <!-- Multi-Coated Xenon Aperture Glass -->
-                    <ellipse cx="130" cy="53" rx="22" ry="7.5" fill="url(#lensGlow)" stroke="#FFD166" stroke-width="1.4"/>
-                    <ellipse cx="130" cy="53" rx="13" ry="4" fill="#FFFBEB" opacity="0.95"/>
-                    <defs>
-                        <linearGradient id="chassisGrad" x1="30" y1="0" x2="230" y2="34" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#0B0E14"/>
-                            <stop offset="0.5" stop-color="#1E293B"/>
-                            <stop offset="1" stop-color="#0B0E14"/>
-                        </linearGradient>
-                        <radialGradient id="lensGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(130 53) scale(22 7.5)">
-                            <stop stop-color="#FFFFFF"/>
-                            <stop offset="0.45" stop-color="#FFD166"/>
-                            <stop offset="0.8" stop-color="#00E5FF" stop-opacity="0.7"/>
-                            <stop offset="1" stop-color="#0B0E14"/>
-                        </radialGradient>
-                    </defs>
-                </svg>
-            </div>
-            <div class="font-mono text-[10px] tracking-[0.25em] uppercase text-xenonLight/80 mt-1 flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-xenon animate-ping"></span>
-                <span>OPTICAL ENGINE ONLINE • MADURAI</span>
-            </div>
-        </div>
+        <!-- Optional SMPTE / Keystone Alignment Test Grid (Toggled by "GRID" Button) -->
+        <div id="keystoneGrid" class="hidden absolute inset-0 pointer-events-none z-[2] keystone-grid-overlay opacity-75"></div>
 
-        <!-- Center Projection Content (Affected by Focus Ring Slider!) -->
-        <div id="focusTarget" class="relative z-10 max-w-5xl mx-auto text-center my-auto py-8 sm:py-10" style="filter: blur(5px);">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aluminum/80 border border-xenon/35 backdrop-blur-md mb-5">
-                <span class="w-2 h-2 rounded-full bg-laserCyan shadow-[0_0_8px_#00E5FF]"></span>
-                <span class="font-mono text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-xenonLight">#1 Luxury Optical Sales &amp; Chip-Level Lab in Madurai</span>
-            </div>
+        <div class="max-w-5xl mx-auto relative z-10 flex flex-col items-center">
+            <!-- REALISTIC PRECISION OPTICAL CINEMA PROJECTOR CHASSIS -->
+            <div class="w-full max-w-[310px] sm:max-w-[370px] flex flex-col items-center select-none">
+                <!-- Anodized Projector Body -->
+                <div class="w-full bg-gradient-to-b from-[#1a2234] via-[#0d1320] to-[#070b14] border border-white/15 rounded-2xl px-4 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.85)] relative">
+                    <!-- Top Optical Telemetry Bar -->
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <!-- Cooling Vents Left -->
+                        <div class="flex flex-col gap-1 w-12">
+                            <span class="h-0.5 w-full bg-slate-700/90 rounded-full"></span>
+                            <span class="h-0.5 w-10 bg-xenon/45 rounded-full"></span>
+                            <span class="h-0.5 w-full bg-slate-700/90 rounded-full"></span>
+                        </div>
 
-            <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.03] mb-4">
-                <span class="prismatic-title">DREAM FOCUS<br class="sm:hidden"> PROJECTORS</span>
-            </h1>
+                        <!-- Spinning Micro RGB DLP Color-Wheel Indicator -->
+                        <div class="flex items-center gap-2 bg-obsidian/80 border border-white/10 rounded-full px-2.5 py-1">
+                            <span id="dlpWheel" class="w-3.5 h-3.5 rounded-full dlp-wheel border border-white/30 inline-block"></span>
+                            <span id="chassisStatusText" class="font-mono text-[9px] text-prismCyan tracking-widest uppercase font-bold">3LCD • DLP LIVE</span>
+                        </div>
 
-            <!-- Preserved Tamil Hero Tagline in Luminous Glass Badge -->
-            <div class="inline-block max-w-3xl mx-auto bg-obsidian/70 border border-xenon/30 backdrop-blur-md rounded-2xl px-4 sm:px-7 py-3 mb-4 shadow-[0_0_30px_rgba(245,166,35,0.12)]">
-                <p class="font-tamil text-base sm:text-2xl font-bold text-white leading-relaxed">
-                    எங்களிடம் அனைத்து கம்பெனி <span class="text-xenonLight">USED PROJECTOR</span> கிடைக்கும்!
-                </p>
-            </div>
+                        <!-- Clickable Power / Lens-Shutter Switch -->
+                        <button type="button" id="shutterToggleBtn" aria-pressed="true" title="Toggle Projector Power / Lens Shutter" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian border border-xenon/55 hover:border-xenonBright text-[9px] font-mono font-bold text-xenonBright transition-all cursor-pointer">
+                            <i class="fas fa-power-off text-[10px]"></i>
+                            <span id="shutterLabel">ON</span>
+                        </button>
+                    </div>
 
-            <p class="font-mono text-[11px] sm:text-sm text-slate-300 tracking-[0.18em] uppercase mb-7 sm:mb-9">
-                Best Quality New &amp; Pre-Owned <span class="text-xenon mx-1.5">•</span> Tested &amp; Verified Warranty
-            </p>
-
-            <!-- Dual Magnetic CTAs -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-lg mx-auto">
-                <a href="#inventory" class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-xenon via-xenonLight to-xenon text-obsidian font-extrabold py-3.5 px-7 rounded-2xl shadow-[0_10px_30px_rgba(245,166,35,0.35)] hover:shadow-[0_14px_38px_rgba(245,166,35,0.55)] hover:-translate-y-0.5 transition-all text-sm sm:text-base">
-                    <i class="fas fa-film"></i>
-                    <span>Explore Stock</span>
-                </a>
-                <a href="tel:+918508550847" class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 bg-aluminum/85 hover:bg-slate-800/90 text-white border border-white/15 hover:border-xenon/60 font-bold py-3.5 px-7 rounded-2xl backdrop-blur-md transition-all text-sm sm:text-base">
-                    <i class="fas fa-phone text-xenonLight"></i>
-                    <span class="font-mono">Call 85085 50847</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- Interactive OPTICAL CALIBRATION BAR -->
-        <div class="relative z-10 max-w-4xl w-full mx-auto mt-2">
-            <div class="bg-aluminum/85 backdrop-blur-xl border border-white/12 rounded-2xl p-3.5 sm:p-4 shadow-[0_16px_40px_rgba(0,0,0,0.75)] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-                <!-- Focus Ring Slider -->
-                <div class="flex-1 flex flex-col gap-1.5">
-                    <div class="flex items-center justify-between font-mono text-[10px] sm:text-xs">
-                        <span class="text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                            <i class="fas fa-crosshairs text-laserCyan"></i> Focus Ring
-                        </span>
-                        <div class="flex items-center gap-2">
-                            <span id="focusTelemetry" class="px-2 py-0.5 rounded bg-laserCyan/15 border border-laserCyan/40 text-laserCyan font-bold">AUTO-FOCUSING...</span>
-                            <button type="button" id="autoFocusBtn" class="hidden text-[10px] px-2 py-0.5 rounded bg-xenon/20 hover:bg-xenon/35 text-xenonLight border border-xenon/40 transition-colors cursor-pointer">
-                                Lock 100%
-                            </button>
+                    <!-- Lens Barrel & Focus-Ring Markings -->
+                    <div class="flex flex-col items-center">
+                        <div class="font-mono text-[8px] sm:text-[9px] tracking-[0.18em] text-slate-400 uppercase mb-1.5 text-center">
+                            OPTICAL ZOOM 1:1.6 • f=18.2–29.2mm
+                        </div>
+                        <div class="relative w-28 sm:w-32 h-11 rounded-b-2xl bg-gradient-to-b from-slate-900 to-black border-x border-b border-xenon/50 flex items-center justify-center overflow-hidden shadow-[0_10px_28px_rgba(245,158,11,0.35)]">
+                            <!-- Multi-Coated Glass Aperture -->
+                            <div id="lensAperture" class="w-20 sm:w-24 h-6 rounded-full border border-xenonBright/80 transition-all duration-300" style="background: radial-gradient(ellipse at center, #ffffff 0%, #fbbf24 38%, rgba(34,211,238,0.75) 72%, rgba(232,121,249,0.45) 90%, #04060b 100%); box-shadow: 0 0 24px rgba(251,191,36,0.9);"></div>
                         </div>
                     </div>
-                    <input type="range" id="focusSlider" min="0" max="100" value="45" aria-label="Optical Focus Ring Slider" class="optical-slider w-full">
+                </div>
+            </div>
+
+            <!-- ILLUMINATED PROJECTION SCREEN ZONE (Controlled by Focus Ring & Shutter) -->
+            <div id="focusProjectionZone" class="w-full text-center pt-7 sm:pt-9 pb-6 sm:pb-8 px-1" style="filter: blur(5px);">
+                <div class="inline-flex items-center gap-2 bg-gunmetal/80 border border-xenon/35 backdrop-blur-md px-3.5 py-1.5 rounded-full mb-4">
+                    <span class="w-2 h-2 rounded-full bg-xenonBright animate-ping"></span>
+                    <span class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest text-xenonBright">#1 Sales &amp; Service in Madurai</span>
                 </div>
 
-                <!-- Divider -->
-                <div class="hidden md:block w-px h-10 bg-white/10"></div>
+                <h1 class="font-display font-black tracking-tight optical-hero-title mb-4">
+                    DREAM FOCUS PROJECTORS
+                </h1>
 
-                <!-- Lumen Boost Mode Toggle -->
-                <div class="flex items-center justify-between md:justify-end gap-3 shrink-0">
-                    <div class="text-left md:text-right font-mono">
-                        <div class="text-[10px] text-slate-400 uppercase tracking-wider">Xenon Output</div>
-                        <div id="lumenModeLabel" class="text-xs font-bold text-xenonLight">ECO • 3,200 ANSI LM</div>
+                <!-- Preserved Tamil Headline -->
+                <div class="inline-block max-w-2xl mx-auto bg-obsidian/70 border border-xenon/30 backdrop-blur-md rounded-2xl px-4 sm:px-6 py-2.5 sm:py-3 mb-3 shadow-[0_0_28px_rgba(245,158,11,0.14)]">
+                    <p class="font-tamil text-sm sm:text-xl font-bold text-white leading-relaxed">
+                        எங்களிடம் அனைத்து கம்பெனி <span class="text-xenonBright">USED PROJECTOR</span> கிடைக்கும்!
+                    </p>
+                </div>
+
+                <p class="font-mono text-[10px] sm:text-xs text-slate-300 tracking-[0.18em] uppercase mb-6 sm:mb-7">
+                    Best Quality New &amp; Pre-Owned <span class="text-xenon mx-1">•</span> Tested &amp; Verified Warranty
+                </p>
+
+                <!-- Unified Primary CTAs -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 max-w-2xl mx-auto">
+                    <a href="#inventory" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-xenon via-xenonBright to-xenon text-obsidian font-extrabold py-3 px-6 rounded-xl shadow-[0_8px_26px_rgba(245,158,11,0.36)] hover:brightness-110 transition-all text-sm">
+                        <i class="fas fa-film"></i>
+                        <span>Explore Showroom</span>
+                    </a>
+                    <a href="tel:+918508550847" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gunmetal/90 hover:bg-slate-800 text-white border border-white/15 hover:border-xenon/60 font-bold py-3 px-5 rounded-xl text-sm transition-all">
+                        <i class="fas fa-phone text-xenonBright"></i>
+                        <span class="font-mono">Call: 85085 50847</span>
+                    </a>
+                    <a href="https://maps.app.goo.gl/d5fc45vZexKw7U2k6?g_st=ac" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-obsidian/85 hover:bg-xenon/15 text-xenonBright border border-xenon/45 font-bold py-3 px-5 rounded-xl text-sm transition-all">
+                        <i class="fas fa-location-dot"></i>
+                        <span>Exact Shop Location</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE OPTICAL CALIBRATION DECK (Unified on Mobile & Desktop) -->
+            <div class="w-full max-w-4xl optical-card rounded-2xl p-3.5 sm:p-4 border border-white/12">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-center">
+                    <!-- Focus Ring Slider -->
+                    <div class="md:col-span-5 flex flex-col gap-1.5">
+                        <div class="flex items-center justify-between font-mono text-[10px]">
+                            <span class="text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fas fa-crosshairs text-prismCyan"></i> Focus Ring
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="focusBadge" class="px-2 py-0.5 rounded bg-prismCyan/15 border border-prismCyan/40 text-prismCyan font-bold">AUTO-FOCUSING...</span>
+                                <button type="button" id="lockFocusBtn" class="hidden px-2 py-0.5 rounded bg-xenon/20 text-xenonBright border border-xenon/40 font-bold cursor-pointer">100%</button>
+                            </div>
+                        </div>
+                        <input type="range" id="focusSlider" min="0" max="100" value="42" aria-label="Optical Focus Ring Slider" class="optical-slider w-full">
                     </div>
-                    <button type="button" id="lumenBoostToggle" aria-pressed="false" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-obsidian border border-xenon/40 hover:border-xenonLight text-xs font-mono font-bold text-xenonLight transition-all cursor-pointer shrink-0">
-                        <i id="lumenIcon" class="fas fa-sun text-xenon"></i>
-                        <span id="lumenBtnText">Boost Lumens</span>
-                    </button>
+
+                    <!-- Lamp Brightness Mode Selector -->
+                    <div class="md:col-span-5 flex flex-col gap-1.5">
+                        <div class="font-mono text-[10px] text-slate-400 uppercase tracking-wider flex items-center justify-between">
+                            <span><i class="fas fa-sun text-xenon mr-1"></i> Lamp Brightness</span>
+                            <span id="lumenReadout" class="text-xenonBright font-bold">CINEMA • 3600L</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5 bg-obsidian/90 p-1 rounded-xl border border-white/10 font-mono text-[10px]">
+                            <button type="button" data-lamp="eco" class="lamp-btn py-1.5 rounded-lg text-slate-400 hover:text-white font-bold transition-all cursor-pointer">ECO 2800L</button>
+                            <button type="button" data-lamp="cinema" class="lamp-btn py-1.5 rounded-lg bg-xenon text-obsidian font-extrabold transition-all cursor-pointer">CINEMA 3600L</button>
+                            <button type="button" data-lamp="xenon" class="lamp-btn py-1.5 rounded-lg text-slate-400 hover:text-white font-bold transition-all cursor-pointer">XENON 5000L</button>
+                        </div>
+                    </div>
+
+                    <!-- Optical Test Pattern GRID Toggle -->
+                    <div class="md:col-span-2 flex md:justify-end">
+                        <button type="button" id="gridToggleBtn" aria-pressed="false" class="w-full md:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-obsidian border border-prismCyan/40 hover:border-prismCyan text-prismCyan font-mono text-[11px] font-bold transition-all cursor-pointer">
+                            <i class="fas fa-border-all"></i>
+                            <span>GRID</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ==========================================
-         4. BENTO OPTICAL TRUST GRID (TAMIL + ENGLISH)
+         4. UNIFIED 4-TILE OPTICAL TELEMETRY HIGHLIGHTS
          ========================================== -->
-    <section class="py-10 sm:py-14 px-4 max-w-6xl mx-auto">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-            <!-- Tile 1 -->
-            <div class="studio-card reticle-box rounded-2xl p-4 sm:p-6 flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="w-10 h-10 rounded-xl bg-xenon/15 border border-xenon/35 flex items-center justify-center text-xenonLight">
-                        <i class="fas fa-check-circle text-lg"></i>
-                    </div>
-                    <span class="font-mono text-[10px] text-slate-500">QA-01</span>
-                </div>
-                <div>
-                    <h3 class="font-tamil font-bold text-sm sm:text-base text-white">100% தரமான பொருள்</h3>
-                    <p class="font-mono text-[10px] sm:text-xs text-xenonLight/80 uppercase tracking-wider mt-1">Quality Tested</p>
-                </div>
+    <section class="py-10 sm:py-12 px-3 sm:px-4 max-w-5xl mx-auto">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+            <div class="optical-card reticle-frame rounded-2xl p-4 sm:p-5 text-center">
+                <i class="fas fa-check-circle text-xenonBright text-2xl mb-2"></i>
+                <h2 class="font-tamil font-bold text-xs sm:text-sm text-white">100% தரமான பொருள்</h2>
+                <p class="font-mono text-[10px] text-slate-400 uppercase tracking-wider mt-1">Quality Tested</p>
             </div>
-
-            <!-- Tile 2 -->
-            <div class="studio-card reticle-box rounded-2xl p-4 sm:p-6 flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="w-10 h-10 rounded-xl bg-laserCyan/12 border border-laserCyan/35 flex items-center justify-center text-laserCyan">
-                        <i class="fas fa-tv text-lg"></i>
-                    </div>
-                    <span class="font-mono text-[10px] text-slate-500">ACC-02</span>
-                </div>
-                <div>
-                    <h3 class="font-tamil font-bold text-sm sm:text-base text-white">Original ரிமோட்</h3>
-                    <p class="font-mono text-[10px] sm:text-xs text-laserCyan/85 uppercase tracking-wider mt-1">Remote Included</p>
-                </div>
+            <div class="optical-card reticle-frame rounded-2xl p-4 sm:p-5 text-center">
+                <i class="fas fa-tv text-prismCyan text-2xl mb-2"></i>
+                <h2 class="font-tamil font-bold text-xs sm:text-sm text-white">Original ரிமோட்</h2>
+                <p class="font-mono text-[10px] text-slate-400 uppercase tracking-wider mt-1">Remote Included</p>
             </div>
-
-            <!-- Tile 3 -->
-            <div class="studio-card reticle-box rounded-2xl p-4 sm:p-6 flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="w-10 h-10 rounded-xl bg-xenon/15 border border-xenon/35 flex items-center justify-center text-xenonLight">
-                        <i class="fas fa-bolt text-lg"></i>
-                    </div>
-                    <span class="font-mono text-[10px] text-slate-500">LUX-03</span>
-                </div>
-                <div>
-                    <h3 class="font-tamil font-bold text-sm sm:text-base text-white">சிறந்த பிரகாசம்</h3>
-                    <p class="font-mono text-[10px] sm:text-xs text-xenonLight/80 uppercase tracking-wider mt-1">High Brightness</p>
-                </div>
+            <div class="optical-card reticle-frame rounded-2xl p-4 sm:p-5 text-center">
+                <i class="fas fa-bolt text-xenonBright text-2xl mb-2"></i>
+                <h2 class="font-tamil font-bold text-xs sm:text-sm text-white">சிறந்த பிரகாசம்</h2>
+                <p class="font-mono text-[10px] text-slate-400 uppercase tracking-wider mt-1">High Brightness</p>
             </div>
-
-            <!-- Tile 4 -->
-            <div class="studio-card reticle-box rounded-2xl p-4 sm:p-6 flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/12 border border-emerald-400/35 flex items-center justify-center text-emerald-300">
-                        <i class="fas fa-shield-halved text-lg"></i>
-                    </div>
-                    <span class="font-mono text-[10px] text-slate-500">WRN-04</span>
-                </div>
-                <div>
-                    <h3 class="font-tamil font-bold text-sm sm:text-base text-white">நீண்ட ஆயுள்</h3>
-                    <p class="font-mono text-[10px] sm:text-xs text-emerald-300/85 uppercase tracking-wider mt-1">Warranty Included</p>
-                </div>
+            <div class="optical-card reticle-frame rounded-2xl p-4 sm:p-5 text-center">
+                <i class="fas fa-shield-halved text-prismMagenta text-2xl mb-2"></i>
+                <h2 class="font-tamil font-bold text-xs sm:text-sm text-white">நீண்ட ஆயுள்</h2>
+                <p class="font-mono text-[10px] text-slate-400 uppercase tracking-wider mt-1">Warranty Included</p>
             </div>
         </div>
     </section>
 
     <!-- ==========================================
-         5. MOTORIZED PROJECTION SCREEN VIDEO SPOTLIGHT
+         5. DEDICATED COMMERCIAL ADVERTISEMENT VIDEO
+            SHOWCASE (MOTORIZED CINEMA PROJECTION SCREEN)
          ========================================== -->
-    <section class="py-8 sm:py-14 px-4 max-w-6xl mx-auto">
-        <div class="studio-card rounded-3xl p-5 sm:p-8 lg:p-10 border border-xenon/35 overflow-hidden relative">
-            <!-- Subtle Ambient Radial Spotlight -->
-            <div class="absolute -top-24 -left-24 w-72 h-72 bg-xenon/12 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-laserCyan/10 rounded-full blur-3xl pointer-events-none"></div>
-
-            <!-- Special Video Offer Pill -->
-            <div class="inline-flex items-center gap-2 font-mono text-[10px] sm:text-xs uppercase font-bold tracking-widest px-3 py-1 rounded-full bg-xenon text-obsidian mb-6">
-                <i class="fas fa-video"></i>
-                <span>SPECIAL VIDEO OFFER • MADURAI EXCLUSIVE</span>
+    <section id="ad-video" class="py-8 sm:py-14 px-3 sm:px-4 max-w-5xl mx-auto">
+        <div class="optical-card rounded-3xl p-4 sm:p-7 border border-xenon/35 overflow-hidden relative">
+            <!-- Header Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <span class="inline-flex items-center gap-2 font-mono text-[10px] sm:text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-xenon text-obsidian">
+                    <i class="fas fa-clapperboard"></i> OFFICIAL COMMERCIAL AD REEL
+                </span>
+                <span class="font-mono text-[10px] sm:text-xs text-prismCyan flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                    AD REEL • HD CINEMA DEMO
+                </span>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-                <!-- Motorized Ceiling-Mounted Projector Screen Frame -->
-                <div class="lg:col-span-6">
-                    <div class="relative mx-auto">
-                        <!-- Ceiling Motorized Roller Housing -->
-                        <div class="h-5 bg-gradient-to-b from-slate-700 via-slate-900 to-black rounded-t-xl border-x border-t border-white/20 flex items-center justify-between px-4">
-                            <span class="font-mono text-[9px] text-slate-400 tracking-widest">DFP MOTORIZED 16:9</span>
-                            <span class="flex items-center gap-1.5 font-mono text-[9px] text-emerald-400">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> DEPLOYED
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+                <!-- MOTORIZED CEILING-MOUNTED PROJECTION SCREEN -->
+                <div class="lg:col-span-7">
+                    <div class="w-full">
+                        <!-- Brushed Dark Aluminum Roller Housing -->
+                        <div class="h-6 bg-gradient-to-b from-slate-700 via-slate-900 to-black rounded-t-xl border-x border-t border-white/20 px-4 flex items-center justify-between">
+                            <span class="font-mono text-[9px] text-slate-300 tracking-[0.2em] uppercase">DFP MOTORIZED SCREEN • 16:9</span>
+                            <span class="font-mono text-[9px] text-emerald-400 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> LOCKED
                             </span>
                         </div>
 
-                        <!-- Tensioned Projection Screen Bezel -->
-                        <div class="bg-[#050608] p-2.5 sm:p-3 border-x-2 border-b-2 border-slate-800 rounded-b-xl screen-ambient-glow">
-                            <div class="relative rounded-lg overflow-hidden bg-black aspect-video">
-                                <video class="w-full h-full object-cover" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=80">
+                        <!-- Matte Black Cinema Velvet Bezel + Video -->
+                        <div class="bg-[#050608] p-2.5 sm:p-3 border-x-2 border-b-2 border-slate-800 rounded-b-xl cinema-screen-glow relative">
+                            <!-- Subtle Top Projector Beam Sheen -->
+                            <div class="absolute inset-x-0 top-0 h-14 screen-beam-sheen pointer-events-none z-10"></div>
+
+                            <div id="adVideoWrapper" class="relative rounded-lg overflow-hidden bg-black aspect-video">
+                                <!-- ====================================================================
+                                     CUSTOM SHOP ADVERTISEMENT VIDEO:
+                                     To use your own Madurai shop commercial MP4, simply replace the
+                                     <source src="..."> URL below with your own hosted MP4 file link
+                                     (e.g., src="shop-ad.mp4") and update the poster image if desired.
+                                     ==================================================================== -->
+                                <video
+                                    id="shopAdVideo"
+                                    class="w-full h-full object-cover"
+                                    autoplay
+                                    muted
+                                    loop
+                                    playsinline
+                                    poster="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=80"
+                                >
                                     <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
-                                    Your browser does not support the video tag.
+                                    Your browser does not support HTML5 video playback.
                                 </video>
-                                <!-- Live ON AIR HUD Overlay -->
-                                <div class="absolute top-2.5 left-2.5 bg-obsidian/85 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-md font-mono text-[10px] font-bold text-white flex items-center gap-1.5">
-                                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
-                                    <span>ON AIR • HD DEMO</span>
+
+                                <!-- Top Live Commercial Badge -->
+                                <div class="absolute top-2.5 left-2.5 z-20 bg-obsidian/85 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-md font-mono text-[10px] font-bold text-white flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                                    <span>AD REEL • HD CINEMA DEMO</span>
                                 </div>
-                                <div class="absolute bottom-2.5 right-2.5 bg-obsidian/80 backdrop-blur-md border border-xenon/40 px-2 py-0.5 rounded font-mono text-[10px] text-xenonLight">
-                                    VGA / AV READY
+
+                                <!-- Bottom Integrated Cinema Player Controls -->
+                                <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-3 py-2.5 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" id="adPlayPauseBtn" aria-label="Play or Pause Advertisement Video" class="w-8 h-8 rounded-lg bg-xenon hover:bg-xenonBright text-obsidian flex items-center justify-center text-xs font-bold transition-all cursor-pointer">
+                                            <i class="fas fa-pause"></i>
+                                        </button>
+                                        <button type="button" id="adMuteBtn" aria-label="Mute or Unmute Video Sound" class="w-8 h-8 rounded-lg bg-obsidian/85 hover:bg-slate-800 border border-white/20 text-white flex items-center justify-center text-xs transition-all cursor-pointer">
+                                            <i class="fas fa-volume-xmark"></i>
+                                        </button>
+                                        <span id="adTimecode" class="font-mono text-[10px] sm:text-xs text-xenonBright bg-obsidian/75 px-2 py-1 rounded border border-white/10">00:00 / 00:15</span>
+                                    </div>
+                                    <button type="button" id="adFullscreenBtn" aria-label="Fullscreen Advertisement Video" class="w-8 h-8 rounded-lg bg-obsidian/85 hover:bg-slate-800 border border-white/20 text-prismCyan flex items-center justify-center text-xs transition-all cursor-pointer">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Bottom Weighted Tension Bar -->
-                        <div class="mx-6 h-2 bg-gradient-to-r from-slate-800 via-slate-500 to-slate-800 rounded-b-full opacity-80"></div>
+                        <!-- Weighted Bottom Tension Bar -->
+                        <div class="mx-6 h-2 bg-gradient-to-r from-slate-800 via-slate-500 to-slate-800 rounded-b-full opacity-85"></div>
                     </div>
                 </div>
 
-                <!-- Offer Details & Pricing -->
-                <div class="lg:col-span-6 space-y-4">
-                    <div class="inline-flex items-center gap-2 text-xs font-mono text-laserCyan bg-laserCyan/10 border border-laserCyan/30 px-3 py-1 rounded-full">
+                <!-- MADURAI LIMITED STOCK OFFER CARD -->
+                <div class="lg:col-span-5 space-y-3.5">
+                    <div class="inline-flex items-center gap-2 bg-xenon/12 border border-xenon/35 px-3 py-1 rounded-full text-xenonBright font-mono text-[11px] font-bold">
                         <i class="fas fa-bullhorn"></i> Limited Stock Deal in Madurai
                     </div>
 
-                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">
                         VGA to AV Model Projector Package!
                     </h2>
 
-                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                        Get a high-brightness Pre-Owned VGA / AV Model Projector + Power &amp; Connecting Cables + Original Remote — fully lab-tested and ready to project out of the box.
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Get a high-brightness Pre-Owned VGA / AV Model Projector + Power &amp; Connecting Cables + Original Remote — tested live in our Sellur showroom!
                     </p>
 
-                    <!-- Included Checklist Chips -->
-                    <div class="flex flex-wrap gap-2 pt-1 font-mono text-[11px]">
-                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200"><i class="fas fa-check text-xenon mr-1.5"></i>High-Brightness Unit</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200"><i class="fas fa-check text-xenon mr-1.5"></i>Power &amp; Connecting Cables</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200"><i class="fas fa-check text-xenon mr-1.5"></i>Original Remote</span>
+                    <div class="flex flex-wrap items-baseline gap-3 pt-1">
+                        <span class="font-display font-black text-3xl sm:text-4xl text-xenonBright">₹6,000</span>
+                        <span class="font-mono text-sm text-slate-500 line-through">₹9,500</span>
+                        <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-rose-500/20 border border-rose-400/40 text-rose-300">Save 37%</span>
                     </div>
 
-                    <!-- Pricing Telemetry -->
-                    <div class="flex flex-wrap items-baseline gap-3.5 pt-2 pb-1">
-                        <span class="font-display font-extrabold text-4xl sm:text-5xl text-xenonLight">₹6,000</span>
-                        <span class="font-mono text-base sm:text-lg text-slate-500 line-through">₹9,500</span>
-                        <span class="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/40 text-rose-300">Save 37%</span>
-                    </div>
-
-                    <div class="pt-2">
-                        <a href="https://wa.me/918508550847?text=Hi%20DREAM%20FOCUS,%20I%20want%20to%20claim%20the%20VGA%20/%20AV%20Model%20Projector%20Package%20Offer%20for%20Rs.6000!" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-xenon to-xenonLight hover:brightness-110 text-obsidian font-extrabold py-3.5 px-7 rounded-2xl text-sm sm:text-base shadow-[0_10px_28px_rgba(245,166,35,0.32)] transition-all">
-                            <i class="fab fa-whatsapp text-xl"></i>
-                            <span>Claim ₹6,000 Package on WhatsApp</span>
+                    <div class="flex flex-col gap-2.5 pt-2">
+                        <a href="https://wa.me/918508550847?text=Hi%20DREAM%20FOCUS,%20I%20want%20to%20claim%20the%20VGA%20/%20AV%20Model%20Projector%20Package%20Offer%20for%20Rs.6000!" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-xenon to-xenonBright hover:brightness-110 text-obsidian font-extrabold py-3 px-5 rounded-xl text-sm shadow-[0_8px_24px_rgba(245,158,11,0.34)] transition-all">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                            <span>Claim Package via WhatsApp</span>
+                        </a>
+                        <a href="https://maps.app.goo.gl/d5fc45vZexKw7U2k6?g_st=ac" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-obsidian/90 hover:bg-xenon/15 text-xenonBright border border-xenon/45 font-bold py-2.5 px-5 rounded-xl text-xs sm:text-sm transition-all">
+                            <i class="fas fa-map-location-dot"></i>
+                            <span>Open Shop Map (Sellur, Madurai)</span>
                         </a>
                     </div>
                 </div>
@@ -658,158 +712,125 @@
     </section>
 
     <!-- ==========================================
-         6. SIGNATURE INTERACTIVE FEATURE #1:
-            LIVE PROJECTOR THROW & SCREEN SIZE SIMULATOR
+         6. LIVE PROJECTOR THROW-DISTANCE & SCREEN
+            SIZE SIMULATOR ("OPTICAL THROW LAB")
          ========================================== -->
-    <section id="simulator" class="py-12 sm:py-20 px-4 max-w-6xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-            <span class="inline-flex items-center gap-2 font-mono text-[10px] sm:text-xs uppercase tracking-[0.22em] text-laserCyan bg-laserCyan/10 border border-laserCyan/30 px-3 py-1 rounded-full mb-3">
-                <i class="fas fa-ruler-combined"></i> Interactive Optical Studio
+    <section id="throw-lab" class="py-10 sm:py-16 px-3 sm:px-4 max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="inline-flex items-center gap-2 font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-prismCyan bg-prismCyan/10 border border-prismCyan/35 px-3 py-1 rounded-full mb-3">
+                <i class="fas fa-ruler-combined"></i> Optical Throw Lab
             </span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mb-3">
-                Live Throw &amp; Screen Simulator
+            <h2 class="font-display font-extrabold fluid-section-title text-white mb-2">
+                Live Projector Throw &amp; Screen Simulator
             </h2>
-            <p class="text-xs sm:text-base text-slate-400">
-                Dial in your room distance and lighting to preview your real projected screen size and match the ideal Madurai stock package.
+            <p class="text-xs sm:text-sm text-slate-400">
+                Set your room distance and lighting to preview your exact diagonal screen size and match the ideal Madurai projector setup.
             </p>
         </div>
 
-        <div class="studio-card rounded-3xl p-4 sm:p-7 lg:p-8 border border-white/12">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-                <!-- Controls Column -->
-                <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
-                    <!-- Venue Presets -->
+        <div class="optical-card rounded-3xl p-4 sm:p-7 border border-white/12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Controls Panel -->
+                <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+                    <!-- Venue Selector Pills -->
                     <div>
-                        <label class="block font-mono text-[11px] uppercase tracking-widest text-slate-400 mb-2.5">1. Select Venue Preset</label>
-                        <div class="grid grid-cols-3 gap-2" id="venueButtons">
-                            <button type="button" data-venue="home" class="venue-btn active px-2.5 py-3 rounded-xl border border-xenon bg-xenon/15 text-xenonLight font-bold text-xs flex flex-col items-center gap-1.5 transition-all cursor-pointer">
-                                <i class="fas fa-couch text-sm"></i>
+                        <div class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-2">1. Venue Preset</div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" data-venue="home" class="venue-pill px-2 py-2.5 rounded-xl border border-xenon bg-xenon/15 text-xenonBright font-bold text-[11px] flex flex-col items-center gap-1 transition-all cursor-pointer">
+                                <i class="fas fa-couch"></i>
                                 <span>Home Cinema</span>
                             </button>
-                            <button type="button" data-venue="office" class="venue-btn px-2.5 py-3 rounded-xl border border-white/10 bg-obsidian/70 text-slate-300 hover:border-white/30 font-bold text-xs flex flex-col items-center gap-1.5 transition-all cursor-pointer">
-                                <i class="fas fa-chalkboard-user text-sm"></i>
+                            <button type="button" data-venue="office" class="venue-pill px-2 py-2.5 rounded-xl border border-white/10 bg-obsidian/80 text-slate-300 hover:border-white/30 font-bold text-[11px] flex flex-col items-center gap-1 transition-all cursor-pointer">
+                                <i class="fas fa-chalkboard-user"></i>
                                 <span>Office / Class</span>
                             </button>
-                            <button type="button" data-venue="hall" class="venue-btn px-2.5 py-3 rounded-xl border border-white/10 bg-obsidian/70 text-slate-300 hover:border-white/30 font-bold text-xs flex flex-col items-center gap-1.5 transition-all cursor-pointer">
-                                <i class="fas fa-gopuram text-sm"></i>
-                                <span>Hall / Church</span>
+                            <button type="button" data-venue="hall" class="venue-pill px-2 py-2.5 rounded-xl border border-white/10 bg-obsidian/80 text-slate-300 hover:border-white/30 font-bold text-[11px] flex flex-col items-center gap-1 transition-all cursor-pointer">
+                                <i class="fas fa-gopuram"></i>
+                                <span>Hall &amp; Church</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Throw Distance Slider -->
-                    <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-4">
+                    <!-- Throw Distance Slider (6 ft to 35 ft) -->
+                    <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-4">
                         <div class="flex items-center justify-between mb-2">
-                            <label for="throwSlider" class="font-mono text-[11px] uppercase tracking-widest text-slate-400">2. Throw Distance</label>
-                            <span id="distanceReadout" class="font-mono text-lg font-bold text-xenonLight">12 ft</span>
+                            <label for="throwSlider" class="font-mono text-[10px] uppercase tracking-widest text-slate-400">2. Throw Distance</label>
+                            <span id="throwDistanceLabel" class="font-mono text-base font-bold text-xenonBright">12 ft</span>
                         </div>
                         <input type="range" id="throwSlider" min="6" max="35" step="1" value="12" class="optical-slider w-full">
-                        <div class="flex justify-between font-mono text-[10px] text-slate-500 mt-1.5">
-                            <span>6 ft (Compact)</span>
-                            <span>18 ft (Large)</span>
-                            <span>35 ft (Auditorium)</span>
+                        <div class="flex justify-between font-mono text-[9px] text-slate-500 mt-1.5">
+                            <span>6 ft</span>
+                            <span>18 ft</span>
+                            <span>35 ft</span>
                         </div>
                     </div>
 
-                    <!-- Ambient Room Light Toggle -->
-                    <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <!-- Ambient Light Toggle -->
+                    <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-2">
                         <div>
-                            <div class="font-mono text-[11px] uppercase tracking-widest text-slate-400">3. Ambient Room Light</div>
-                            <div id="ambientLabel" class="text-xs font-semibold text-slate-200 mt-0.5">Dark Cinema Room (Best Contrast)</div>
+                            <div class="font-mono text-[10px] uppercase tracking-widest text-slate-400">3. Ambient Light</div>
+                            <div id="ambientModeText" class="text-xs font-semibold text-slate-200 mt-0.5">Dark Theater</div>
                         </div>
-                        <div class="inline-flex rounded-xl bg-aluminum p-1 border border-white/10 shrink-0">
-                            <button type="button" id="lightDarkBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-xenon text-obsidian transition-all cursor-pointer">
-                                <i class="fas fa-moon mr-1"></i>Dark
-                            </button>
-                            <button type="button" id="lightBrightBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all cursor-pointer">
-                                <i class="fas fa-sun mr-1"></i>Bright
-                            </button>
+                        <div class="inline-flex rounded-xl bg-gunmetal p-1 border border-white/10">
+                            <button type="button" id="darkRoomBtn" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-xenon text-obsidian transition-all cursor-pointer">Dark</button>
+                            <button type="button" id="brightRoomBtn" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition-all cursor-pointer">Bright</button>
                         </div>
                     </div>
 
-                    <!-- Matched Package Recommendation Box -->
-                    <div class="bg-gradient-to-br from-xenon/15 via-aluminum to-laserCyan/10 border border-xenon/40 rounded-2xl p-4">
-                        <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-xenonLight mb-1">
-                            <span><i class="fas fa-sparkles mr-1"></i> Recommended DFP Match</span>
-                            <span id="simMatchPrice" class="font-bold text-sm text-white">₹15,000+</span>
+                    <!-- Matched Recommendation & One-Tap WhatsApp -->
+                    <div class="bg-gradient-to-br from-xenon/15 via-gunmetal to-prismCyan/10 border border-xenon/40 rounded-2xl p-4">
+                        <div class="flex items-center justify-between font-mono text-[10px] uppercase text-xenonBright mb-1">
+                            <span>Matched Category</span>
+                            <span id="simPriceTag" class="font-bold text-white text-xs">₹15,000+</span>
                         </div>
-                        <div id="simMatchTitle" class="font-display font-bold text-lg text-white">Premium Home Cinema (SONY / DELL)</div>
-                        <p id="simMatchNote" class="text-xs text-slate-300 mt-1 mb-3.5">Balanced contrast and crisp full-frame movie color depth for a 12 ft home viewing wall.</p>
-                        <a id="simWhatsAppBtn" href="https://wa.me/918508550847" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-xenon hover:bg-xenonLight text-obsidian font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm transition-all shadow-lg">
+                        <div id="simCategoryTitle" class="font-display font-bold text-base text-white">Premium Home Cinema (SONY / DELL)</div>
+                        <p id="simCategoryDesc" class="text-[11px] text-slate-300 mt-1 mb-3">Optimal contrast and color accuracy for your 110" dark-room cinema wall.</p>
+                        <a id="simWhatsAppLink" href="https://wa.me/918508550847" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-xenon hover:bg-xenonBright text-obsidian font-extrabold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition-all shadow-lg">
                             <i class="fab fa-whatsapp text-base"></i>
                             <span>WhatsApp This Exact Setup</span>
                         </a>
                     </div>
                 </div>
 
-                <!-- Live Visual Cinema Room Stage -->
+                <!-- Live Animated Projector Beam Visual Stage -->
                 <div class="lg:col-span-7 flex flex-col">
-                    <div id="simRoomStage" class="relative flex-1 min-h-[300px] sm:min-h-[370px] rounded-2xl border border-white/15 overflow-hidden flex flex-col items-center justify-between p-4 sm:p-6 transition-colors duration-500" style="background: radial-gradient(circle at 50% 42%, #131926 0%, #05070B 78%);">
-                        <!-- Ceiling Perspective Lines -->
-                        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" preserveAspectRatio="none" viewBox="0 0 600 360">
-                            <line x1="0" y1="0" x2="110" y2="75" stroke="#94A3B8" stroke-width="1"/>
-                            <line x1="600" y1="0" x2="490" y2="75" stroke="#94A3B8" stroke-width="1"/>
-                            <line x1="0" y1="360" x2="110" y2="255" stroke="#94A3B8" stroke-width="1"/>
-                            <line x1="600" y1="360" x2="490" y2="255" stroke="#94A3B8" stroke-width="1"/>
-                            <rect x="110" y="75" width="380" height="180" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="4 4"/>
-                        </svg>
-
-                        <!-- Top Stage Telemetry HUD -->
-                        <div class="relative z-10 w-full flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-xs">
-                            <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 border border-white/15 text-laserCyan">
-                                RATIO <strong id="simThrowRatio">1.5:1</strong>
+                    <div id="simStageBox" class="relative flex-1 min-h-[290px] sm:min-h-[340px] rounded-2xl border border-white/15 overflow-hidden flex flex-col items-center justify-between p-4 sm:p-5 transition-colors duration-300" style="background: radial-gradient(circle at 50% 42%, #131b2c 0%, #04060b 80%);">
+                        <!-- Top Optical Telemetry Pills -->
+                        <div class="relative z-10 w-full flex items-center justify-between gap-2 font-mono text-[10px]">
+                            <span class="px-2.5 py-1 rounded-lg bg-obsidian/85 border border-white/15 text-prismCyan">
+                                THROW <strong id="simRatioReadout">1.48:1</strong>
                             </span>
-                            <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 border border-xenon/35 text-xenonLight">
-                                REC. <strong id="simLumens">3,200+ ANSI LM</strong>
+                            <span class="px-2.5 py-1 rounded-lg bg-obsidian/85 border border-xenon/40 text-xenonBright">
+                                REC <strong id="simLumenReadout">3,200+ ANSI LM</strong>
                             </span>
                         </div>
 
-                        <!-- Dynamically Scaling Glowing Projection Screen -->
-                        <div class="relative z-10 flex-1 w-full flex items-center justify-center my-4">
-                            <div id="simScreen" class="relative rounded-md border-2 border-slate-200/80 transition-all duration-300 flex flex-col items-center justify-center overflow-hidden shadow-[0_0_55px_rgba(245,166,35,0.45)]" style="width: 56%; aspect-ratio: 16/9; background: linear-gradient(135deg, #1e293b 0%, #0f172a 40%, #451a03 100%);">
-                                <!-- Cinema Graphic Grid Inside Screen -->
-                                <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,209,102,0.45),transparent_60%),radial-gradient(circle_at_80%_75%,rgba(0,229,255,0.35),transparent_55%)]"></div>
-                                <!-- Diagonal Dimension Line -->
+                        <!-- Dynamically Scaled Glowing Projection Screen -->
+                        <div class="relative z-10 flex-1 w-full flex items-center justify-center my-3">
+                            <div id="simProjectedScreen" class="relative rounded-md border-2 border-slate-200/85 transition-all duration-300 flex flex-col items-center justify-center overflow-hidden shadow-[0_0_50px_rgba(245,158,11,0.45)]" style="width: 56%; aspect-ratio: 16/9; background: linear-gradient(135deg, #1e293b 0%, #0f172a 45%, #451a03 100%);">
+                                <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(251,191,36,0.42),transparent_60%),radial-gradient(circle_at_78%_75%,rgba(34,211,238,0.32),transparent_55%)]"></div>
                                 <div class="relative z-10 text-center px-2">
-                                    <div id="simInches" class="font-display font-extrabold text-2xl sm:text-4xl text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">110"</div>
-                                    <div id="simDimensions" class="font-mono text-[10px] sm:text-xs text-xenonLight font-bold">8.0 ft × 4.5 ft</div>
+                                    <div id="simDiagDisplay" class="font-display font-black text-2xl sm:text-4xl text-white drop-shadow">110" Diagonal</div>
+                                    <div id="simFeetDisplay" class="font-mono text-[10px] sm:text-xs text-xenonBright font-bold">8.1 ft × 4.6 ft</div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Projected Cone & Projector Unit at Bottom -->
+                        <!-- Mini Projector Casting Expanding Light Cone SVG -->
                         <div class="relative z-10 w-full flex flex-col items-center">
-                            <!-- Light Cone SVG Connecting Projector to Screen -->
                             <svg class="w-48 sm:w-64 h-12 -mb-2 pointer-events-none" viewBox="0 0 240 50" preserveAspectRatio="none">
-                                <polygon points="105,50 135,50 230,0 10,0" fill="url(#simBeamGrad)"/>
+                                <polygon points="104,50 136,50 232,0 8,0" fill="url(#throwConeGrad)"/>
                                 <defs>
-                                    <linearGradient id="simBeamGrad" x1="120" y1="50" x2="120" y2="0" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#FFD166" stop-opacity="0.7"/>
-                                        <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.04"/>
+                                    <linearGradient id="throwConeGrad" x1="120" y1="50" x2="120" y2="0" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.72"/>
+                                        <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.05"/>
                                     </linearGradient>
                                 </defs>
                             </svg>
-                            <!-- Miniature Projector Icon -->
-                            <div class="px-4 py-1.5 rounded-full bg-obsidian border border-xenon/50 font-mono text-[10px] sm:text-xs text-slate-200 flex items-center gap-2 shadow-lg">
-                                <span class="w-2 h-2 rounded-full bg-xenonLight animate-pulse"></span>
-                                <span>PROJECTOR AT <strong id="simFloorDist" class="text-xenonLight">12 FT</strong></span>
+                            <div class="px-4 py-1.5 rounded-full bg-obsidian border border-xenon/55 font-mono text-[10px] sm:text-xs text-slate-200 flex items-center gap-2 shadow-lg">
+                                <span class="w-2 h-2 rounded-full bg-xenonBright animate-pulse"></span>
+                                <span>PROJECTOR AT <strong id="simMiniDist" class="text-xenonBright">12 FT</strong></span>
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- Telemetry Footer Strip -->
-                    <div class="grid grid-cols-3 gap-2.5 mt-3 font-mono text-center">
-                        <div class="bg-obsidian/80 border border-white/10 rounded-xl p-2.5">
-                            <div class="text-[9px] sm:text-[10px] text-slate-400 uppercase">Diagonal</div>
-                            <div id="statDiag" class="text-sm sm:text-base font-bold text-white">110 in</div>
-                        </div>
-                        <div class="bg-obsidian/80 border border-white/10 rounded-xl p-2.5">
-                            <div class="text-[9px] sm:text-[10px] text-slate-400 uppercase">Audience</div>
-                            <div id="statSeats" class="text-sm sm:text-base font-bold text-laserCyan">6–15 Guests</div>
-                        </div>
-                        <div class="bg-obsidian/80 border border-white/10 rounded-xl p-2.5">
-                            <div class="text-[9px] sm:text-[10px] text-slate-400 uppercase">Brightness</div>
-                            <div id="statLumens" class="text-sm sm:text-base font-bold text-xenonLight">3,200+ LM</div>
                         </div>
                     </div>
                 </div>
@@ -818,185 +839,175 @@
     </section>
 
     <!-- ==========================================
-         7. 3D OPTICAL SPEC SHOWROOM CATALOG
+         7. OPTICAL SHOWROOM CATALOG (3 SIGNATURE CARDS)
          ========================================== -->
-    <section id="inventory" class="py-12 sm:py-20 px-4 border-t border-b border-white/10 bg-gradient-to-b from-obsidian via-aluminum/40 to-obsidian">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14">
-                <div>
-                    <span class="inline-flex items-center gap-2 font-mono text-[10px] sm:text-xs uppercase tracking-[0.22em] text-xenonLight bg-xenon/10 border border-xenon/30 px-3 py-1 rounded-full mb-3">
-                        <span class="w-1.5 h-1.5 rounded-full bg-xenon animate-pulse"></span> Stock Updated Daily
-                    </span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white">Projector Showroom</h2>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-400 max-w-md">
-                    Lab-calibrated setups for Homes, Offices, Schools, Colleges, Marriage Halls, &amp; Churches — ready for live demo in Sellur, Madurai.
-                </p>
+    <section id="inventory" class="py-10 sm:py-16 px-3 sm:px-4 border-t border-b border-white/10 bg-gradient-to-b from-obsidian via-gunmetal/40 to-obsidian">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-9 sm:mb-12">
+                <span class="inline-flex items-center gap-2 font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-xenonBright bg-xenon/10 border border-xenon/35 px-3 py-1 rounded-full mb-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-xenon animate-pulse"></span> Stock Updated Daily
+                </span>
+                <h2 class="font-display font-extrabold fluid-section-title text-white mb-2">Optical Showroom Catalog</h2>
+                <p class="text-xs sm:text-sm text-slate-400">Ready setups for Homes, Offices, Schools, Colleges, Marriage Halls, &amp; Churches.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
-                <!-- TIER 1: Office & Classroom Models -->
-                <article class="studio-card reticle-box tilt-card rounded-3xl overflow-hidden flex flex-col group">
-                    <div class="relative h-52 sm:h-56 bg-obsidian overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Card 1: Office & Classroom Models -->
+                <article class="optical-card reticle-frame tilt-module rounded-3xl overflow-hidden flex flex-col group">
+                    <div class="relative h-48 bg-obsidian overflow-hidden">
                         <img
                             src="https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=600&q=80"
                             alt="Epson and Panasonic Office Classroom Projectors"
-                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/0B0E14/F5A623?text=EPSON+%2F+PANASONIC';"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/0d1320/fbbf24?text=EPSON+%2F+PANASONIC';"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         >
-                        <div class="absolute inset-0 bg-gradient-to-t from-aluminum via-aluminum/20 to-transparent"></div>
-                        <span class="absolute top-3.5 right-3.5 bg-xenon text-obsidian font-mono font-extrabold text-[10px] px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1">
-                            <i class="fas fa-fire"></i> HOT DEAL
+                        <div class="absolute inset-0 bg-gradient-to-t from-gunmetal via-transparent to-transparent"></div>
+                        <span class="absolute top-3 right-3 bg-xenon text-obsidian font-mono font-extrabold text-[10px] px-2.5 py-1 rounded-full shadow-lg">
+                            <i class="fas fa-fire mr-1"></i>HOT DEAL
                         </span>
-                        <span class="absolute bottom-3 left-4 bg-obsidian/90 backdrop-blur-md text-xenonLight font-mono text-[10px] font-bold px-2.5 py-1 rounded-lg border border-xenon/40">
+                        <span class="absolute bottom-3 left-3.5 bg-obsidian/90 text-xenonBright font-mono text-[10px] font-bold px-2.5 py-1 rounded-lg border border-xenon/40">
                             EPSON / PANASONIC
                         </span>
                     </div>
 
-                    <div class="p-5 sm:p-6 flex-1 flex flex-col">
-                        <h3 class="font-display font-bold text-xl text-white mb-1.5">Office &amp; Classroom Models</h3>
-                        <p class="text-xs sm:text-sm text-slate-400 mb-4 leading-relaxed">
-                            High clarity models optimized for bright viewing areas, training rooms, and crisp presentations.
-                        </p>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-lg text-white mb-1">Office &amp; Classroom Models</h3>
+                        <p class="text-xs text-slate-400 mb-3.5 leading-relaxed">High clarity models optimized for bright viewing areas and crisp presentations.</p>
 
-                        <!-- Optical Lumen Strength Meter -->
-                        <div class="mb-4">
+                        <!-- Lumen Strength Bar -->
+                        <div class="mb-3.5">
                             <div class="flex justify-between font-mono text-[10px] text-slate-400 mb-1">
-                                <span>LUMEN STRENGTH</span>
-                                <span class="text-xenonLight font-bold">3,200 – 3,800 LM</span>
+                                <span>LUMEN OUTPUT</span>
+                                <span class="text-xenonBright font-bold">3,200–3,800 LM</span>
                             </div>
                             <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-                                <div class="h-full w-[72%] bg-gradient-to-r from-xenon to-xenonLight rounded-full"></div>
+                                <div class="h-full w-[72%] bg-gradient-to-r from-xenon to-xenonBright rounded-full"></div>
                             </div>
                         </div>
 
-                        <div class="bg-xenon/10 border border-xenon/25 rounded-xl px-3 py-2 mb-5 text-xs text-xenonLight flex items-center gap-2">
+                        <div class="bg-xenon/10 border border-xenon/25 rounded-xl px-3 py-2 mb-4 text-[11px] text-xenonBright flex items-center gap-2">
                             <i class="fas fa-gift shrink-0"></i>
                             <span>Includes Free Remote + Power Cable</span>
                         </div>
 
-                        <div class="mt-auto pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                        <div class="mt-auto pt-3.5 border-t border-white/10 flex items-center justify-between gap-2">
                             <div>
                                 <div class="flex items-center gap-1.5 font-mono">
                                     <span class="text-xs text-slate-500 line-through">₹5,500</span>
                                     <span class="bg-rose-500/20 text-rose-300 text-[10px] font-bold px-1.5 py-0.5 rounded">25% OFF</span>
                                 </div>
-                                <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">₹4,000+</div>
+                                <div class="font-display font-black text-2xl text-white">₹4,000+</div>
                             </div>
-                            <a href="https://wa.me/918508550847?text=Hi%20DREAM%20FOCUS%20PROJECTORS,%20I%20am%20interested%20in%20your%20Epson/Panasonic%20projectors." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-xenon text-xenonLight hover:text-obsidian border border-xenon/50 font-bold text-xs transition-all">
-                                <i class="fab fa-whatsapp text-sm"></i>
+                            <a href="https://wa.me/918508550847?text=Hi%20DREAM%20FOCUS%20PROJECTORS,%20I%20am%20interested%20in%20your%20Epson/Panasonic%20projectors." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-xenon text-xenonBright hover:text-obsidian border border-xenon/50 font-bold text-xs transition-all">
+                                <i class="fab fa-whatsapp"></i>
                                 <span>Inquire</span>
                             </a>
                         </div>
                     </div>
                 </article>
 
-                <!-- TIER 2: Premium Home Cinema -->
-                <article class="studio-card reticle-box tilt-card rounded-3xl overflow-hidden flex flex-col group border-xenon/35">
-                    <div class="relative h-52 sm:h-56 bg-obsidian overflow-hidden">
+                <!-- Card 2: Premium Home Cinema -->
+                <article class="optical-card reticle-frame tilt-module rounded-3xl overflow-hidden flex flex-col group border-xenon/40">
+                    <div class="relative h-48 bg-obsidian overflow-hidden">
                         <img
                             src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=80"
                             alt="Sony and Dell Premium Home Cinema Projectors"
-                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/0B0E14/00E5FF?text=SONY+%2F+DELL';"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/0d1320/22d3ee?text=SONY+%2F+DELL';"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         >
-                        <div class="absolute inset-0 bg-gradient-to-t from-aluminum via-aluminum/20 to-transparent"></div>
-                        <span class="absolute top-3.5 right-3.5 bg-laserCyan text-obsidian font-mono font-extrabold text-[10px] px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1">
-                            <i class="fas fa-star"></i> POPULAR
+                        <div class="absolute inset-0 bg-gradient-to-t from-gunmetal via-transparent to-transparent"></div>
+                        <span class="absolute top-3 right-3 bg-prismCyan text-obsidian font-mono font-extrabold text-[10px] px-2.5 py-1 rounded-full shadow-lg">
+                            <i class="fas fa-star mr-1"></i>POPULAR
                         </span>
-                        <span class="absolute bottom-3 left-4 bg-obsidian/90 backdrop-blur-md text-laserCyan font-mono text-[10px] font-bold px-2.5 py-1 rounded-lg border border-laserCyan/40">
+                        <span class="absolute bottom-3 left-3.5 bg-obsidian/90 text-prismCyan font-mono text-[10px] font-bold px-2.5 py-1 rounded-lg border border-prismCyan/40">
                             SONY / DELL
                         </span>
                     </div>
 
-                    <div class="p-5 sm:p-6 flex-1 flex flex-col">
-                        <h3 class="font-display font-bold text-xl text-white mb-1.5">Premium Home Cinema</h3>
-                        <p class="text-xs sm:text-sm text-slate-400 mb-4 leading-relaxed">
-                            Enhanced dynamic contrasts engineered for private home theaters and high-fidelity cinema playback.
-                        </p>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-lg text-white mb-1">Premium Home Cinema</h3>
+                        <p class="text-xs text-slate-400 mb-3.5 leading-relaxed">Enhanced dynamic contrasts meant for home theaters and high-fidelity movie playback.</p>
 
-                        <!-- Optical Lumen Strength Meter -->
-                        <div class="mb-4">
+                        <!-- Lumen Strength Bar -->
+                        <div class="mb-3.5">
                             <div class="flex justify-between font-mono text-[10px] text-slate-400 mb-1">
-                                <span>CINEMA CONTRAST &amp; LUMENS</span>
-                                <span class="text-laserCyan font-bold">3,500 – 4,500 LM</span>
+                                <span>LUMEN &amp; CONTRAST</span>
+                                <span class="text-prismCyan font-bold">3,500–4,500 LM</span>
                             </div>
                             <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-                                <div class="h-full w-[86%] bg-gradient-to-r from-laserCyan to-xenonLight rounded-full"></div>
+                                <div class="h-full w-[86%] bg-gradient-to-r from-prismCyan to-xenonBright rounded-full"></div>
                             </div>
                         </div>
 
-                        <div class="bg-laserCyan/10 border border-laserCyan/25 rounded-xl px-3 py-2 mb-5 text-xs text-laserCyan flex items-center gap-2">
+                        <div class="bg-prismCyan/10 border border-prismCyan/25 rounded-xl px-3 py-2 mb-4 text-[11px] text-prismCyan flex items-center gap-2">
                             <i class="fas fa-sliders shrink-0"></i>
                             <span>Free Testing &amp; Setup Assistance</span>
                         </div>
 
-                        <div class="mt-auto pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                        <div class="mt-auto pt-3.5 border-t border-white/10 flex items-center justify-between gap-2">
                             <div>
                                 <div class="flex items-center gap-1.5 font-mono">
                                     <span class="text-xs text-slate-500 line-through">₹18,000</span>
                                     <span class="bg-rose-500/20 text-rose-300 text-[10px] font-bold px-1.5 py-0.5 rounded">16% OFF</span>
                                 </div>
-                                <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">₹15,000+</div>
+                                <div class="font-display font-black text-2xl text-white">₹15,000+</div>
                             </div>
-                            <a href="https://wa.me/918508550847?text=Hi%20DREAM%20FOCUS%20PROJECTORS,%20I%20am%20interested%20in%20your%20Sony/Dell%20home%20cinema%20projectors." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-xenon hover:bg-xenonLight text-obsidian font-extrabold text-xs transition-all shadow-md">
-                                <i class="fab fa-whatsapp text-sm"></i>
+                            <a href="https://wa.me/918508550847?text=Hi%20DREAM%20FOCUS%20PROJECTORS,%20I%20am%20interested%20in%20your%20Sony/Dell%20home%20cinema%20projectors." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-xenon hover:bg-xenonBright text-obsidian font-extrabold text-xs transition-all">
+                                <i class="fab fa-whatsapp"></i>
                                 <span>Inquire</span>
                             </a>
                         </div>
                     </div>
                 </article>
 
-                <!-- TIER 3: High-Lumen Venues -->
-                <article class="studio-card reticle-box tilt-card rounded-3xl overflow-hidden flex flex-col group">
-                    <div class="relative h-52 sm:h-56 bg-obsidian overflow-hidden">
+                <!-- Card 3: High-Lumen Venues -->
+                <article class="optical-card reticle-frame tilt-module rounded-3xl overflow-hidden flex flex-col group">
+                    <div class="relative h-48 bg-obsidian overflow-hidden">
                         <img
                             src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=80"
                             alt="Hitachi and Casio Laser High-Lumen Venue Projectors"
-                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/0B0E14/FFD166?text=HITACHI+%2F+CASIO+LASER';"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/0d1320/e879f9?text=HITACHI+%2F+CASIO+LASER';"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         >
-                        <div class="absolute inset-0 bg-gradient-to-t from-aluminum via-aluminum/20 to-transparent"></div>
-                        <span class="absolute top-3.5 right-3.5 bg-indigo-500 text-white font-mono font-extrabold text-[10px] px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1">
-                            <i class="fas fa-bolt"></i> HIGH LUMENS
+                        <div class="absolute inset-0 bg-gradient-to-t from-gunmetal via-transparent to-transparent"></div>
+                        <span class="absolute top-3 right-3 bg-indigo-500 text-white font-mono font-extrabold text-[10px] px-2.5 py-1 rounded-full shadow-lg">
+                            <i class="fas fa-bolt mr-1"></i>HIGH LUMENS
                         </span>
-                        <span class="absolute bottom-3 left-4 bg-obsidian/90 backdrop-blur-md text-xenonLight font-mono text-[10px] font-bold px-2.5 py-1 rounded-lg border border-xenon/40">
+                        <span class="absolute bottom-3 left-3.5 bg-obsidian/90 text-xenonBright font-mono text-[10px] font-bold px-2.5 py-1 rounded-lg border border-xenon/40">
                             HITACHI / CASIO LASER
                         </span>
                     </div>
 
-                    <div class="p-5 sm:p-6 flex-1 flex flex-col">
-                        <h3 class="font-display font-bold text-xl text-white mb-1.5">High-Lumen Venues</h3>
-                        <p class="text-xs sm:text-sm text-slate-400 mb-4 leading-relaxed">
-                            Heavy-duty laser &amp; optical workhorses built for wedding halls, churches, event spaces, and massive boardrooms.
-                        </p>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="font-display font-bold text-lg text-white mb-1">High-Lumen Venues</h3>
+                        <p class="text-xs text-slate-400 mb-3.5 leading-relaxed">Heavy-duty workhorses built cleanly for wedding halls, event spaces, and massive boardrooms.</p>
 
-                        <!-- Optical Lumen Strength Meter -->
-                        <div class="mb-4">
+                        <!-- Lumen Strength Bar -->
+                        <div class="mb-3.5">
                             <div class="flex justify-between font-mono text-[10px] text-slate-400 mb-1">
-                                <span>LUMEN STRENGTH</span>
-                                <span class="text-xenonLight font-bold">5,000 – 7,000+ LM</span>
+                                <span>LUMEN OUTPUT</span>
+                                <span class="text-prismMagenta font-bold">5,000–7,000+ LM</span>
                             </div>
                             <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-                                <div class="h-full w-[98%] bg-gradient-to-r from-indigo-400 via-laserCyan to-xenonLight rounded-full"></div>
+                                <div class="h-full w-[98%] bg-gradient-to-r from-indigo-400 via-prismCyan to-prismMagenta rounded-full"></div>
                             </div>
                         </div>
 
-                        <div class="bg-xenon/10 border border-xenon/25 rounded-xl px-3 py-2 mb-5 text-xs text-xenonLight flex items-center gap-2">
+                        <div class="bg-xenon/10 border border-xenon/25 rounded-xl px-3 py-2 mb-4 text-[11px] text-xenonBright flex items-center gap-2">
                             <i class="fas fa-shield-alt shrink-0"></i>
                             <span>Extended Service Support Warranty</span>
                         </div>
 
-                        <div class="mt-auto pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                        <div class="mt-auto pt-3.5 border-t border-white/10 flex items-center justify-between gap-2">
                             <div>
                                 <div class="flex items-center gap-1.5 font-mono">
                                     <span class="text-xs text-slate-500 line-through">₹20,000</span>
                                     <span class="bg-rose-500/20 text-rose-300 text-[10px] font-bold px-1.5 py-0.5 rounded">20% OFF</span>
                                 </div>
-                                <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">₹16,000+</div>
+                                <div class="font-display font-black text-2xl text-white">₹16,000+</div>
                             </div>
-                            <a href="https://wa.me/918508550847?text=Hi%20DREAM%20FOCUS%20PROJECTORS,%20I%20am%20interested%20in%20your%20Hitachi/Casio%20High-Lumen%20projectors." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-xenon text-xenonLight hover:text-obsidian border border-xenon/50 font-bold text-xs transition-all">
-                                <i class="fab fa-whatsapp text-sm"></i>
+                            <a href="https://wa.me/918508550847?text=Hi%20DREAM%20FOCUS%20PROJECTORS,%20I%20am%20interested%20in%20your%20Hitachi/Casio%20High-Lumen%20projectors." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-xenon text-xenonBright hover:text-obsidian border border-xenon/50 font-bold text-xs transition-all">
+                                <i class="fab fa-whatsapp"></i>
                                 <span>Inquire</span>
                             </a>
                         </div>
@@ -1007,128 +1018,115 @@
     </section>
 
     <!-- ==========================================
-         8. SIGNATURE INTERACTIVE FEATURE #2:
-            INTERACTIVE CHIP-LEVEL REPAIR LAB
+         8. INTERACTIVE CHIP-LEVEL REPAIR LAB
+            & WHATSAPP SERVICE BOOKING
          ========================================== -->
-    <section id="services" class="py-12 sm:py-20 px-4 max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <!-- Left Column: Diagnostic Symptom Selector & Lab Capabilities -->
-            <div class="lg:col-span-7 space-y-6">
+    <section id="services" class="py-12 sm:py-16 px-3 sm:px-4 max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+            <!-- Left: Interactive Symptom Diagnostics -->
+            <div class="lg:col-span-7 space-y-5">
                 <div>
-                    <span class="inline-flex items-center gap-2 font-mono text-[10px] sm:text-xs uppercase tracking-[0.22em] text-xenonLight bg-xenon/10 border border-xenon/30 px-3 py-1 rounded-full mb-3">
-                        <i class="fas fa-microchip"></i> Chip-Level Diagnostic Lab
+                    <span class="inline-flex items-center gap-2 font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-xenonBright bg-xenon/10 border border-xenon/35 px-3 py-1 rounded-full mb-3">
+                        <i class="fas fa-microchip"></i> Chip-Level Repair Lab
                     </span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-3">
-                        Interactive Chip-Level Repair Lab
+                    <h2 class="font-display font-extrabold fluid-section-title text-white mb-2">
+                        Professional Projector Service
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Don't replace a repairable projector. We engineer precision chip-level fixes across <strong class="text-slate-200">Epson, Sony, Casio, Panasonic, Hitachi, NEC, and Barco</strong>. Tap a symptom below to inspect the exact procedure and auto-fill your booking ticket.
+                        Chip-level fixing for <strong class="text-slate-200">Epson, Sony, Casio, Panasonic, Hitachi, NEC, &amp; Barco</strong>. Tap any symptom below to see the exact repair procedure and auto-fill your booking ticket.
                     </p>
                 </div>
 
-                <!-- Interactive Symptom Chips -->
-                <div>
-                    <div class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-2.5">
-                        Tap Your Projector Symptom:
-                    </div>
-                    <div class="flex flex-wrap gap-2" id="symptomChips">
-                        <button type="button" data-symptom="dim" class="symptom-chip px-3.5 py-2 rounded-xl border border-laserCyan bg-laserCyan/15 text-laserCyan font-semibold text-xs transition-all cursor-pointer">
-                            <i class="fas fa-eye-low-vision mr-1.5"></i>Dim / Blurry Picture
-                        </button>
-                        <button type="button" data-symptom="power" class="symptom-chip px-3.5 py-2 rounded-xl border border-white/12 bg-aluminum text-slate-300 hover:border-xenon/50 font-semibold text-xs transition-all cursor-pointer">
-                            <i class="fas fa-power-off mr-1.5"></i>No Power / Red Light Blink
-                        </button>
-                        <button type="button" data-symptom="heat" class="symptom-chip px-3.5 py-2 rounded-xl border border-white/12 bg-aluminum text-slate-300 hover:border-xenon/50 font-semibold text-xs transition-all cursor-pointer">
-                            <i class="fas fa-temperature-high mr-1.5"></i>Overheating / Auto Off
-                        </button>
-                        <button type="button" data-symptom="dots" class="symptom-chip px-3.5 py-2 rounded-xl border border-white/12 bg-aluminum text-slate-300 hover:border-xenon/50 font-semibold text-xs transition-all cursor-pointer">
-                            <i class="fas fa-braille mr-1.5"></i>White Dots / Color Lines
-                        </button>
-                        <button type="button" data-symptom="lamp" class="symptom-chip px-3.5 py-2 rounded-xl border border-white/12 bg-aluminum text-slate-300 hover:border-xenon/50 font-semibold text-xs transition-all cursor-pointer">
-                            <i class="fas fa-lightbulb mr-1.5"></i>Lamp Replacement Needed
-                        </button>
-                    </div>
+                <!-- 6 Interactive Symptom Diagnostic Buttons -->
+                <div class="flex flex-wrap gap-2" id="symptomButtons">
+                    <button type="button" data-symptom="yellow" class="symptom-btn px-3 py-2 rounded-xl border border-prismCyan bg-prismCyan/15 text-prismCyan font-semibold text-xs transition-all cursor-pointer">
+                        <i class="fas fa-palette mr-1.5"></i>Dim / Yellow Tint
+                    </button>
+                    <button type="button" data-symptom="blurry" class="symptom-btn px-3 py-2 rounded-xl border border-white/12 bg-gunmetal text-slate-300 hover:border-xenon/50 font-semibold text-xs transition-all cursor-pointer">
+                        <i class="fas fa-eye-low-vision mr-1.5"></i>Blurry / Dust Spots
+                    </button>
+                    <button type="button" data-symptom="nopower" class="symptom-btn px-3 py-2 rounded-xl border border-white/12 bg-gunmetal text-slate-300 hover:border-xenon/50 font-semibold text-xs transition-all cursor-pointer">
+                        <i class="fas fa-power-off mr-1.5"></i>No Power / Red Blink
+                    </button>
+                    <button type="button" data-symptom="overheat" class="symptom-btn px-3 py-2 rounded-xl border border-white/12 bg-gunmetal text-slate-300 hover:border-xenon/50 font-semibold text-xs transition-all cursor-pointer">
+                        <i class="fas fa-temperature-high mr-1.5"></i>Overheating / Auto-Off
+                    </button>
+                    <button type="button" data-symptom="wheel" class="symptom-btn px-3 py-2 rounded-xl border border-white/12 bg-gunmetal text-slate-300 hover:border-xenon/50 font-semibold text-xs transition-all cursor-pointer">
+                        <i class="fas fa-compact-disc mr-1.5"></i>Color Wheel Noise
+                    </button>
+                    <button type="button" data-symptom="lamp" class="symptom-btn px-3 py-2 rounded-xl border border-white/12 bg-gunmetal text-slate-300 hover:border-xenon/50 font-semibold text-xs transition-all cursor-pointer">
+                        <i class="fas fa-lightbulb mr-1.5"></i>Lamp Replacement
+                    </button>
                 </div>
 
-                <!-- Live Optical Diagnostic Readout Card -->
-                <div class="studio-card reticle-box rounded-2xl p-5 border border-laserCyan/35">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 font-mono text-[10px]">
-                        <span class="text-laserCyan uppercase tracking-widest flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-laserCyan animate-pulse"></span>
-                            DIAGNOSTIC READOUT
+                <!-- Live Diagnostic Readout Panel -->
+                <div class="optical-card reticle-frame rounded-2xl p-4 sm:p-5 border border-prismCyan/35">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-[10px]">
+                        <span class="text-prismCyan uppercase tracking-widest flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-prismCyan animate-pulse"></span> LAB DIAGNOSTIC
                         </span>
-                        <span id="diagTurnaround" class="px-2.5 py-0.5 rounded bg-xenon/15 text-xenonLight border border-xenon/35 font-bold">EST. TURNAROUND: SAME DAY / 24 HRS</span>
+                        <span id="diagTurnaround" class="px-2 py-0.5 rounded bg-xenon/15 text-xenonBright border border-xenon/35 font-bold">TURNAROUND: 24 HRS</span>
                     </div>
-                    <h3 id="diagTitle" class="font-display font-bold text-lg text-white mb-1.5">Optical Path &amp; Lens Alignment</h3>
-                    <p id="diagProcedure" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
-                        Full ultrasonic lens cleaning, optical prism dust extraction, polarizer inspection, and lamp lumen output verification to restore razor-sharp clarity.
+                    <h3 id="diagHeading" class="font-display font-bold text-base sm:text-lg text-white mb-1">Optical Polarizer &amp; Prism Restoration</h3>
+                    <p id="diagDetails" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Replaces heat-aged LCD polarizers and deep-cleans the optical prism block to eliminate yellow/blue color cast and restore factory brightness.
                     </p>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10 font-mono text-[11px]">
-                        <span class="text-slate-400">Component: <strong id="diagComponent" class="text-white">Optical Prism / Lens / Polarizer</strong></span>
-                        <span class="text-emerald-400"><i class="fas fa-check mr-1"></i>Form Auto-Filled</span>
-                    </div>
                 </div>
 
-                <!-- Core Chip-Level Service Capabilities -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                    <div class="bg-aluminum/80 border border-white/8 rounded-xl p-3.5 flex items-start gap-3">
-                        <i class="fas fa-check-circle text-xenon mt-0.5"></i>
-                        <span class="text-xs sm:text-sm text-slate-200 font-medium">Lens &amp; Optical Prism Deep Cleaning</span>
-                    </div>
-                    <div class="bg-aluminum/80 border border-white/8 rounded-xl p-3.5 flex items-start gap-3">
-                        <i class="fas fa-check-circle text-xenon mt-0.5"></i>
-                        <span class="text-xs sm:text-sm text-slate-200 font-medium">Original Replacement Lamps &amp; Bulbs</span>
-                    </div>
-                    <div class="bg-aluminum/80 border border-white/8 rounded-xl p-3.5 flex items-start gap-3">
-                        <i class="fas fa-check-circle text-xenon mt-0.5"></i>
-                        <span class="text-xs sm:text-sm text-slate-200 font-medium">Power Supply Ballast Board Repairs</span>
-                    </div>
-                    <div class="bg-aluminum/80 border border-white/8 rounded-xl p-3.5 flex items-start gap-3">
-                        <i class="fas fa-check-circle text-xenon mt-0.5"></i>
-                        <span class="text-xs sm:text-sm text-slate-200 font-medium">Color Wheel &amp; Motherboard Servicing</span>
-                    </div>
-                </div>
+                <!-- Preserved Core Service Capabilities -->
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-200">
+                    <li class="bg-gunmetal/80 border border-white/8 rounded-xl p-3 flex items-center gap-2.5">
+                        <i class="fas fa-check-circle text-xenonBright"></i>
+                        <span>Lens &amp; Optical Prism Deep Cleaning</span>
+                    </li>
+                    <li class="bg-gunmetal/80 border border-white/8 rounded-xl p-3 flex items-center gap-2.5">
+                        <i class="fas fa-check-circle text-xenonBright"></i>
+                        <span>Original Replacement Lamps &amp; Bulbs</span>
+                    </li>
+                    <li class="bg-gunmetal/80 border border-white/8 rounded-xl p-3 flex items-center gap-2.5">
+                        <i class="fas fa-check-circle text-xenonBright"></i>
+                        <span>Power Supply Ballast Board Repairs</span>
+                    </li>
+                    <li class="bg-gunmetal/80 border border-white/8 rounded-xl p-3 flex items-center gap-2.5">
+                        <i class="fas fa-check-circle text-xenonBright"></i>
+                        <span>Color Wheel &amp; Motherboard Servicing</span>
+                    </li>
+                </ul>
             </div>
 
-            <!-- Right Column: WhatsApp Service Booking Console -->
+            <!-- Right: WhatsApp Service Booking Form -->
             <div class="lg:col-span-5">
-                <div class="studio-card rounded-3xl p-5 sm:p-7 border border-xenon/30">
-                    <!-- Free Diagnostic Promo Banner -->
-                    <div class="bg-gradient-to-r from-xenon/20 to-laserCyan/10 border border-xenon/35 rounded-2xl p-3.5 mb-5 flex items-center gap-3.5">
-                        <div class="w-10 h-10 rounded-xl bg-xenon text-obsidian flex items-center justify-center shrink-0 font-bold text-base shadow-md">
+                <div class="optical-card rounded-3xl p-5 sm:p-6 border border-xenon/35">
+                    <div class="bg-xenon/15 border border-xenon/35 p-3 rounded-2xl mb-4 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-xenon text-obsidian flex items-center justify-center font-bold shrink-0">
                             <i class="fas fa-wrench"></i>
                         </div>
                         <div>
-                            <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-xenonLight">Free Service Promo</div>
-                            <p class="text-xs sm:text-sm text-white font-semibold">Free Inspection &amp; Diagnostic Checkup!</p>
+                            <div class="font-mono text-[10px] font-bold text-xenonBright uppercase tracking-wider">Free Service Promo</div>
+                            <p class="text-xs text-white font-semibold">Free Inspection &amp; Diagnostic Checkup!</p>
                         </div>
                     </div>
 
-                    <h3 class="font-display font-bold text-xl text-white mb-4">Book a Service Request</h3>
-
-                    <form id="bookingForm" class="space-y-4">
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-white mb-4">Book a Service Request</h3>
+                    <form id="bookingForm" class="space-y-3.5">
                         <div>
-                            <label for="srv-name" class="block font-mono text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1.5">Your Name</label>
-                            <input type="text" id="srv-name" required placeholder="Enter your name" class="w-full bg-obsidian border border-white/12 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-xenon transition-colors">
+                            <label for="srv-name" class="block font-mono text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Your Name</label>
+                            <input type="text" id="srv-name" required placeholder="Enter name" class="w-full bg-obsidian border border-white/12 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-xenon">
                         </div>
-
                         <div>
-                            <label for="srv-brand" class="block font-mono text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1.5">Projector Model / Brand</label>
-                            <input type="text" id="srv-brand" required placeholder="e.g., Epson EB-X49, Sony, Panasonic, Barco" class="w-full bg-obsidian border border-white/12 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-xenon transition-colors">
+                            <label for="srv-brand" class="block font-mono text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Projector Model / Brand</label>
+                            <input type="text" id="srv-brand" required placeholder="e.g., Epson EB-470i, Sony, Panasonic" class="w-full bg-obsidian border border-white/12 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-xenon">
                         </div>
-
                         <div>
-                            <div class="flex items-center justify-between mb-1.5">
-                                <label for="srv-problem" class="block font-mono text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Describe The Problem</label>
-                                <span id="syncTag" class="font-mono text-[9px] text-laserCyan uppercase hidden">Synced from Lab</span>
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="srv-problem" class="block font-mono text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Describe The Problem</label>
+                                <span id="labSyncBadge" class="hidden font-mono text-[9px] text-prismCyan uppercase">Auto-Filled</span>
                             </div>
-                            <textarea id="srv-problem" required rows="3" placeholder="e.g., Blurry screen, overheating, no power, lamp warning..." class="w-full bg-obsidian border border-white/12 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-xenon transition-colors"></textarea>
+                            <textarea id="srv-problem" required rows="3" placeholder="e.g., Blurry screen, overheating, no power..." class="w-full bg-obsidian border border-white/12 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-xenon"></textarea>
                         </div>
-
-                        <div id="formFeedback" class="hidden text-xs font-mono px-3 py-2 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-300"></div>
-
-                        <button type="submit" class="w-full bg-gradient-to-r from-xenon to-xenonLight hover:brightness-110 text-obsidian font-extrabold py-3.5 rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(245,166,35,0.3)] cursor-pointer">
-                            <i class="fab fa-whatsapp text-lg"></i>
+                        <div id="bookingFeedback" class="hidden font-mono text-xs px-3 py-2 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-300"></div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-xenon to-xenonBright hover:brightness-110 text-obsidian font-extrabold py-3 rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(245,158,11,0.32)] cursor-pointer">
+                            <i class="fab fa-whatsapp text-base"></i>
                             <span>Submit to WhatsApp</span>
                         </button>
                     </form>
@@ -1138,68 +1136,54 @@
     </section>
 
     <!-- ==========================================
-         9. CINEMATIC MADURAI LOCATION HUB (FOOTER)
+         9. EXACT LOCATION & CONTACT FOOTER
          ========================================== -->
-    <footer id="contact" class="bg-[#030406] border-t border-white/10 pt-14 pb-24 sm:pb-12 px-4 text-slate-400">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 mb-10">
-            <!-- Left Info Column -->
-            <div class="md:col-span-5 space-y-5">
+    <footer id="contact" class="bg-[#03050a] border-t border-white/10 pt-12 pb-24 sm:pb-12 px-3 sm:px-4 text-slate-400">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
+            <!-- Proprietor & Hours -->
+            <div class="md:col-span-5 space-y-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-xenon text-obsidian font-display font-extrabold text-lg flex items-center justify-center shadow-[0_0_20px_rgba(245,166,35,0.35)]">
-                        DFP
-                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-xenon text-obsidian font-display font-black text-base flex items-center justify-center shadow-[0_0_18px_rgba(245,158,11,0.35)]">DFP</div>
                     <div>
-                        <h4 class="font-display font-extrabold text-white text-lg leading-tight">DREAM FOCUS PROJECTORS</h4>
-                        <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-xenonLight">Madurai Optical Studio</span>
+                        <h4 class="font-display font-extrabold text-white text-base leading-tight">DREAM FOCUS PROJECTORS</h4>
+                        <span class="font-mono text-[10px] text-xenonBright uppercase tracking-widest">Madurai Branch</span>
                     </div>
                 </div>
 
-                <p class="text-xs sm:text-sm leading-relaxed text-slate-400">
-                    Expert audio-visual sales, chip-level repair, original spare lamps, and verified pre-owned projector setups across Epson, Sony, Panasonic, Hitachi, Casio, NEC, and Barco.
+                <p class="text-xs sm:text-sm leading-relaxed">
+                    Expert sales and chip-level diagnostic service dealing across brand new and pre-owned projector units.
                 </p>
 
-                <div class="space-y-3 pt-1">
-                    <div class="studio-card rounded-2xl p-3.5 flex items-center gap-3.5">
-                        <div class="w-9 h-9 rounded-xl bg-xenon/15 border border-xenon/30 text-xenonLight flex items-center justify-center shrink-0">
-                            <i class="fas fa-user-tie"></i>
-                        </div>
-                        <div>
-                            <div class="font-mono text-[10px] uppercase text-slate-400">Proprietor</div>
-                            <div class="text-sm font-bold text-white">M. KANAGAVEL</div>
-                        </div>
-                    </div>
-
-                    <a href="tel:+918508550847" class="studio-card rounded-2xl p-3.5 flex items-center gap-3.5 hover:border-xenon/60">
-                        <div class="w-9 h-9 rounded-xl bg-laserCyan/15 border border-laserCyan/30 text-laserCyan flex items-center justify-center shrink-0">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div>
-                            <div class="font-mono text-[10px] uppercase text-slate-400">Direct Call / WhatsApp</div>
-                            <div class="font-mono text-sm font-bold text-white">+91 85085 50847</div>
-                        </div>
-                    </a>
+                <div class="space-y-2.5 text-xs sm:text-sm">
+                    <p class="flex items-center text-slate-200">
+                        <i class="fas fa-user text-xenon mr-2.5 w-4"></i>
+                        <span><strong>Proprietor:</strong> M. KANAGAVEL</span>
+                    </p>
+                    <p class="flex items-center text-slate-200">
+                        <i class="fas fa-phone text-xenon mr-2.5 w-4"></i>
+                        <a href="tel:+918508550847" class="font-mono hover:text-xenonBright transition-colors">+91 85085 50847</a>
+                    </p>
+                    <p class="flex items-center text-emerald-300 font-medium">
+                        <i class="fas fa-clock text-emerald-400 mr-2.5 w-4"></i>
+                        <span>Open Daily: 10:00 AM – 10:00 PM</span>
+                    </p>
                 </div>
             </div>
 
-            <!-- Right Location & Live Google Map Column -->
-            <div class="md:col-span-7 space-y-4">
-                <div class="flex items-start gap-3">
-                    <i class="fas fa-location-dot text-xenonLight text-lg mt-1 shrink-0"></i>
-                    <div>
-                        <h4 class="font-display font-bold text-white text-base mb-1">Shop Address &amp; Showroom Location</h4>
-                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            No. 1/A Rengarajan street, Boss veedhi,<br>
-                            Sellur, Madurai - 625002, Tamil Nadu, India.
-                        </p>
-                    </div>
-                </div>
+            <!-- Exact Shop Address, Live Embedded Map & Direct Maps Link -->
+            <div class="md:col-span-7 space-y-3.5">
+                <h4 class="font-display font-bold text-white text-base">Exact Shop Address &amp; Location</h4>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed flex items-start">
+                    <i class="fas fa-location-dot text-xenonBright mt-1 mr-2.5 w-4 shrink-0"></i>
+                    <span>No. 1/A Rengarajan street, Boss veedhi,<br>Sellur, Madurai - 625002, Tamil Nadu, India.</span>
+                </p>
 
-                <!-- Dark-Bordered Live Google Map Embed -->
-                <div class="rounded-2xl overflow-hidden border border-xenon/35 shadow-[0_12px_35px_rgba(0,0,0,0.7)] bg-aluminum">
+                <!-- Embedded Live Google Map Centered on Exact Shop Address -->
+                <div class="rounded-2xl overflow-hidden border border-xenon/40 shadow-lg bg-gunmetal">
                     <iframe
-                        class="w-full h-52 sm:h-60 cinema-map"
-                        title="Dream Focus Projectors Sellur Madurai Location Map"
-                        src="https://maps.google.com/maps?q=Church%20St,%20Ahimsapuram,%20Sellur,%20Madurai&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                        class="w-full h-52 sm:h-60"
+                        title="Dream Focus Projectors Sellur Madurai Exact Location"
+                        src="https://maps.google.com/maps?q=Dream+focus+projector,+Boss+veedhi+1/A,+Rengarajan+street,+Sellur,+Madurai,+Tamil+Nadu+625002&t=&z=17&ie=UTF8&iwloc=&output=embed"
                         style="border:0;"
                         allowfullscreen=""
                         loading="lazy"
@@ -1207,66 +1191,65 @@
                     </iframe>
                 </div>
 
-                <!-- Direct Google Maps App Navigation Button -->
-                <a href="https://maps.app.goo.gl/FC836vHJiCaDTPmJ9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-xenon to-xenonLight hover:brightness-110 text-obsidian px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all w-full shadow-[0_10px_28px_rgba(245,166,35,0.28)]">
+                <!-- High-Visibility Direct Google Maps Navigation Button -->
+                <a href="https://maps.app.goo.gl/d5fc45vZexKw7U2k6?g_st=ac" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-xenon to-xenonBright hover:brightness-110 text-obsidian px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all w-full shadow-[0_10px_28px_rgba(245,158,11,0.3)]">
                     <i class="fas fa-location-arrow text-sm"></i>
-                    <span>Open in Google Maps App</span>
+                    <span>Open Exact Location in Google Maps</span>
                 </a>
             </div>
         </div>
 
-        <div class="max-w-6xl mx-auto border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
-            <p>&copy; 2026 DREAM FOCUS PROJECTORS. Madurai Branch.</p>
-            <p class="text-slate-600">SELLUR • MADURAI - 625002</p>
+        <div class="max-w-5xl mx-auto border-t border-white/10 pt-5 text-center font-mono text-[10px] sm:text-xs text-slate-600">
+            <p>&copy; 2026 DREAM FOCUS PROJECTORS. Sellur, Madurai - 625002.</p>
         </div>
     </footer>
 
     <!-- ==========================================
-         10. FLOATING GLASS WHATSAPP & CALL QUICK DOCK
+         FLOATING FROSTED-GLASS WHATSAPP & MAP DOCK
          ========================================== -->
-    <div class="fixed bottom-4 right-4 z-50 flex items-center gap-2 bg-aluminum/85 backdrop-blur-xl border border-xenon/45 p-1.5 rounded-full dock-glow">
-        <a href="tel:+918508550847" aria-label="Call Dream Focus Projectors" class="w-11 h-11 rounded-full bg-obsidian hover:bg-slate-800 border border-white/15 text-xenonLight flex items-center justify-center transition-all">
-            <i class="fas fa-phone text-sm"></i>
+    <div class="fixed bottom-4 right-4 z-50 flex items-center gap-2 bg-gunmetal/85 backdrop-blur-xl border border-xenon/50 p-1.5 rounded-full fab-glow">
+        <a href="https://maps.app.goo.gl/d5fc45vZexKw7U2k6?g_st=ac" target="_blank" rel="noopener noreferrer" aria-label="Open Exact Shop Location" title="Navigate in Google Maps" class="w-10 h-10 rounded-full bg-obsidian hover:bg-slate-800 border border-white/15 text-xenonBright flex items-center justify-center transition-all">
+            <i class="fas fa-location-dot text-sm"></i>
         </a>
-        <a href="https://wa.me/918508550847?text=Hi%20DREAM%20FOCUS,%20I%20have%20an%20inquiry%20about%20a%20projector." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="inline-flex items-center gap-2 bg-xenon hover:bg-xenonLight text-obsidian font-extrabold pl-3.5 pr-4 py-2.5 rounded-full text-xs sm:text-sm transition-all">
+        <a href="https://wa.me/918508550847?text=Hi%20DREAM%20FOCUS,%20I%20have%20an%20inquiry%20about%20a%20projector." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="inline-flex items-center gap-2 bg-xenon hover:bg-xenonBright text-obsidian font-extrabold pl-3.5 pr-4 py-2 rounded-full text-xs sm:text-sm transition-all">
             <i class="fab fa-whatsapp text-lg"></i>
-            <span class="hidden sm:inline">WhatsApp</span>
+            <span>WhatsApp</span>
         </a>
     </div>
 
     <!-- ==========================================
-         INTERACTIVE OPTICAL STUDIO ENGINE (VANILLA JS)
+         UNIFIED OPTICAL STUDIO INTERACTION ENGINE
          ========================================== -->
     <script>
       (function () {
         'use strict';
 
-        /* -------------------------------------------------------
-           MODULE 1: VOLUMETRIC PROJECTOR BEAM CANVAS + DUST MOTES
-           ------------------------------------------------------- */
-        let xenonBoost = false;
+        // Shared optical state
+        let lampPowerOn = true;
+        let lampIntensity = 1.0; // eco: 0.72, cinema: 1.0, xenon: 1.55
 
-        function initProjectorCanvas() {
+        /* ----------------------------------------------------------
+           1. REAL-TIME VOLUMETRIC PROJECTOR BEAM CANVAS & DUST MOTES
+           ---------------------------------------------------------- */
+        function initVolumetricBeam() {
           try {
-            const canvas = document.getElementById('projectorCanvas');
-            const hero = document.getElementById('heroSection');
-            if (!canvas || !hero) return;
+            const canvas = document.getElementById('volumetricCanvas');
+            const stage = document.getElementById('heroStage');
+            if (!canvas || !stage) return;
 
             const ctx = canvas.getContext('2d');
             let width = 0;
             let height = 0;
-            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-            // Smooth mouse/touch parallax target
-            let targetOffsetX = 0;
-            let currentOffsetX = 0;
+            let targetShiftX = 0;
+            let currentShiftX = 0;
 
-            // Dust motes floating inside the light cone
-            const moteCount = window.innerWidth < 640 ? 38 : 72;
+            const moteTotal = window.innerWidth < 640 ? 40 : 68;
             const motes = [];
 
-            function resize() {
-              const rect = hero.getBoundingClientRect();
+            function resizeCanvas() {
+              const rect = stage.getBoundingClientRect();
               width = rect.width;
               height = rect.height;
               canvas.width = Math.floor(width * dpr);
@@ -1274,526 +1257,369 @@
               ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
 
-            function spawnMote(randomY) {
+            function createMote(randomY) {
+              const roll = Math.random();
               return {
-                y: randomY ? Math.random() * height : height * (0.1 + Math.random() * 0.9),
-                xRatio: (Math.random() - 0.5) * 1.85, // Relative to cone half-width
-                r: 0.7 + Math.random() * 1.9,
-                vy: -(0.12 + Math.random() * 0.35),
-                vx: (Math.random() - 0.5) * 0.25,
+                y: randomY ? 115 + Math.random() * (height - 115) : height * (0.72 + Math.random() * 0.28),
+                xNorm: (Math.random() - 0.5) * 1.85,
+                r: 0.7 + Math.random() * 1.8,
+                vy: -(0.14 + Math.random() * 0.34),
+                vx: (Math.random() - 0.5) * 0.22,
                 phase: Math.random() * Math.PI * 2,
-                hue: Math.random() > 0.78 ? 'cyan' : 'gold'
+                color: roll > 0.82 ? 'cyan' : roll > 0.72 ? 'magenta' : 'gold'
               };
             }
 
-            resize();
-            for (let i = 0; i < moteCount; i++) {
-              motes.push(spawnMote(true));
-            }
+            resizeCanvas();
+            for (let i = 0; i < moteTotal; i++) motes.push(createMote(true));
 
-            window.addEventListener('resize', resize);
+            window.addEventListener('resize', resizeCanvas);
 
-            // Subtle mouse / touch parallax tracking on hero
-            hero.addEventListener('mousemove', (e) => {
-              const rect = hero.getBoundingClientRect();
-              const norm = ((e.clientX - rect.left) / rect.width - 0.5) * 2; // -1 to 1
-              targetOffsetX = norm * Math.min(width * 0.09, 95);
+            stage.addEventListener('mousemove', (e) => {
+              const rect = stage.getBoundingClientRect();
+              const norm = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+              targetShiftX = norm * Math.min(width * 0.08, 85);
             });
 
-            hero.addEventListener('mouseleave', () => {
-              targetOffsetX = 0;
-            });
+            stage.addEventListener('mouseleave', () => { targetShiftX = 0; });
 
-            hero.addEventListener('touchmove', (e) => {
+            stage.addEventListener('touchmove', (e) => {
               if (!e.touches || !e.touches[0]) return;
-              const rect = hero.getBoundingClientRect();
+              const rect = stage.getBoundingClientRect();
               const norm = ((e.touches[0].clientX - rect.left) / rect.width - 0.5) * 2;
-              targetOffsetX = norm * Math.min(width * 0.08, 60);
+              targetShiftX = norm * Math.min(width * 0.08, 55);
             }, { passive: true });
 
-            function draw(time) {
+            function render(ts) {
               ctx.clearRect(0, 0, width, height);
 
-              // Smoothly interpolate parallax
-              currentOffsetX += (targetOffsetX - currentOffsetX) * 0.06;
+              if (!lampPowerOn) {
+                requestAnimationFrame(render);
+                return;
+              }
+
+              currentShiftX += (targetShiftX - currentShiftX) * 0.06;
 
               const originX = width * 0.5;
-              const originY = 58; // Right below SVG projector lens
-              const spreadBase = width < 640 ? width * 0.56 : Math.min(width * 0.44, 560);
-              const boostMult = xenonBoost ? 1.55 : 1.0;
+              const originY = 112; // Directly beneath the precision projector lens
+              const spread = width < 640 ? width * 0.56 : Math.min(width * 0.45, 520);
+              const sway = Math.sin(ts * 0.00085) * 12 + currentShiftX;
+              const mult = lampIntensity;
 
-              // Subtle breathing sway
-              const sway = Math.sin(time * 0.0009) * 14 + currentOffsetX;
-
-              // Outer RGB Chromatic Dispersion Edge (Cyan Left)
+              // Left Prism Cyan Dispersion Edge
               const cyanGrad = ctx.createLinearGradient(originX, originY, originX + sway, height);
-              cyanGrad.addColorStop(0, `rgba(0, 229, 255, ${0.14 * boostMult})`);
-              cyanGrad.addColorStop(0.55, `rgba(0, 229, 255, ${0.045 * boostMult})`);
-              cyanGrad.addColorStop(1, 'rgba(0, 229, 255, 0)');
-
+              cyanGrad.addColorStop(0, `rgba(34, 211, 238, ${Math.min(0.16 * mult, 0.28)})`);
+              cyanGrad.addColorStop(0.6, `rgba(34, 211, 238, ${0.04 * mult})`);
+              cyanGrad.addColorStop(1, 'rgba(34, 211, 238, 0)');
               ctx.beginPath();
-              ctx.moveTo(originX - 18, originY);
-              ctx.lineTo(originX + 18, originY);
-              ctx.lineTo(originX + spreadBase * 1.07 + sway + 12, height);
-              ctx.lineTo(originX - spreadBase * 1.07 + sway - 18, height);
+              ctx.moveTo(originX - 24, originY);
+              ctx.lineTo(originX + 12, originY);
+              ctx.lineTo(originX + spread * 0.96 + sway, height);
+              ctx.lineTo(originX - spread * 1.08 + sway - 12, height);
               ctx.closePath();
               ctx.fillStyle = cyanGrad;
               ctx.fill();
 
-              // Main Xenon-Arc Volumetric Cone
-              const mainGrad = ctx.createLinearGradient(originX, originY, originX + sway, height * 0.95);
-              mainGrad.addColorStop(0, `rgba(255, 245, 210, ${Math.min(0.42 * boostMult, 0.65)})`);
-              mainGrad.addColorStop(0.28, `rgba(245, 166, 35, ${Math.min(0.2 * boostMult, 0.34)})`);
-              mainGrad.addColorStop(0.7, `rgba(245, 166, 35, ${0.055 * boostMult})`);
-              mainGrad.addColorStop(1, 'rgba(4, 5, 7, 0)');
-
+              // Right Prism Magenta Dispersion Edge
+              const magGrad = ctx.createLinearGradient(originX, originY, originX + sway, height);
+              magGrad.addColorStop(0, `rgba(232, 121, 249, ${Math.min(0.12 * mult, 0.22)})`);
+              magGrad.addColorStop(0.6, `rgba(232, 121, 249, ${0.03 * mult})`);
+              magGrad.addColorStop(1, 'rgba(232, 121, 249, 0)');
               ctx.beginPath();
-              ctx.moveTo(originX - 16, originY);
-              ctx.lineTo(originX + 16, originY);
-              ctx.lineTo(originX + spreadBase + sway, height);
-              ctx.lineTo(originX - spreadBase + sway, height);
+              ctx.moveTo(originX - 12, originY);
+              ctx.lineTo(originX + 24, originY);
+              ctx.lineTo(originX + spread * 1.08 + sway + 12, height);
+              ctx.lineTo(originX - spread * 0.96 + sway, height);
+              ctx.closePath();
+              ctx.fillStyle = magGrad;
+              ctx.fill();
+
+              // Main Warm Xenon Gold Volumetric Cone
+              const mainGrad = ctx.createLinearGradient(originX, originY, originX + sway, height * 0.95);
+              mainGrad.addColorStop(0, `rgba(255, 246, 214, ${Math.min(0.42 * mult, 0.68)})`);
+              mainGrad.addColorStop(0.3, `rgba(245, 158, 11, ${Math.min(0.2 * mult, 0.35)})`);
+              mainGrad.addColorStop(0.72, `rgba(245, 158, 11, ${0.055 * mult})`);
+              mainGrad.addColorStop(1, 'rgba(4, 6, 11, 0)');
+              ctx.beginPath();
+              ctx.moveTo(originX - 22, originY);
+              ctx.lineTo(originX + 22, originY);
+              ctx.lineTo(originX + spread + sway, height);
+              ctx.lineTo(originX - spread + sway, height);
               ctx.closePath();
               ctx.fillStyle = mainGrad;
               ctx.fill();
 
-              // Inner High-Intensity Core Beam
-              const coreGrad = ctx.createLinearGradient(originX, originY, originX + sway, height * 0.78);
-              coreGrad.addColorStop(0, `rgba(255, 251, 235, ${Math.min(0.5 * boostMult, 0.78)})`);
-              coreGrad.addColorStop(0.4, `rgba(255, 209, 102, ${Math.min(0.14 * boostMult, 0.24)})`);
-              coreGrad.addColorStop(1, 'rgba(255, 209, 102, 0)');
-
-              ctx.beginPath();
-              ctx.moveTo(originX - 8, originY);
-              ctx.lineTo(originX + 8, originY);
-              ctx.lineTo(originX + spreadBase * 0.45 + sway, height * 0.85);
-              ctx.lineTo(originX - spreadBase * 0.45 + sway, height * 0.85);
-              ctx.closePath();
-              ctx.fillStyle = coreGrad;
-              ctx.fill();
-
-              // Draw Floating Glowing Dust Motes Strictly Inside the Volumetric Cone
+              // Glowing Dust Motes Floating Inside the Beam
               for (let i = 0; i < motes.length; i++) {
                 const m = motes[i];
-                m.y += m.vy * (xenonBoost ? 1.25 : 1);
-                m.xRatio += (m.vx * 0.0025);
-                if (m.y < originY + 12 || Math.abs(m.xRatio) > 0.96) {
-                  motes[i] = spawnMote(false);
-                  motes[i].y = height * (0.75 + Math.random() * 0.25);
+                m.y += m.vy * (mult > 1.2 ? 1.25 : 1);
+                m.xNorm += m.vx * 0.0025;
+                if (m.y < originY + 10 || Math.abs(m.xNorm) > 0.96) {
+                  motes[i] = createMote(false);
                   continue;
                 }
 
-                const progress = Math.max(0, (m.y - originY) / (height - originY));
-                const halfWidthAtY = 14 + (spreadBase - 14) * progress;
-                const centerAtY = originX + sway * progress;
-                const mx = centerAtY + m.xRatio * halfWidthAtY;
+                const progress = Math.max(0, (m.y - originY) / Math.max(1, height - originY));
+                const halfW = 20 + (spread - 20) * progress;
+                const cx = originX + sway * progress;
+                const mx = cx + m.xNorm * halfW;
 
-                const twinkle = 0.45 + 0.55 * Math.sin(time * 0.0025 + m.phase);
-                const fadeEdges = (1 - Math.abs(m.xRatio)) * (1 - progress * 0.65);
-                const alpha = Math.min(0.9, twinkle * fadeEdges * (xenonBoost ? 1.15 : 0.72));
+                const twinkle = 0.45 + 0.55 * Math.sin(ts * 0.0026 + m.phase);
+                const alpha = Math.min(0.88, twinkle * (1 - Math.abs(m.xNorm)) * (1 - progress * 0.62) * (0.72 * mult));
 
                 if (alpha > 0.02) {
                   ctx.beginPath();
-                  ctx.arc(mx, m.y, m.r * (xenonBoost ? 1.18 : 1), 0, Math.PI * 2);
-                  ctx.fillStyle = m.hue === 'cyan'
-                    ? `rgba(0, 229, 255, ${alpha})`
-                    : `rgba(255, 224, 140, ${alpha})`;
+                  ctx.arc(mx, m.y, m.r, 0, Math.PI * 2);
+                  ctx.fillStyle = m.color === 'cyan'
+                    ? `rgba(34, 211, 238, ${alpha})`
+                    : m.color === 'magenta'
+                      ? `rgba(232, 121, 249, ${alpha})`
+                      : `rgba(254, 240, 138, ${alpha})`;
                   ctx.fill();
                 }
               }
 
-              requestAnimationFrame(draw);
+              requestAnimationFrame(render);
             }
 
-            requestAnimationFrame(draw);
+            requestAnimationFrame(render);
           } catch (err) {
-            console.error('Canvas engine error:', err);
+            console.error('Volumetric beam error:', err);
           }
         }
 
-        /* -------------------------------------------------------
-           MODULE 2: OPTICAL FOCUS RING & LUMEN BOOST CONTROLS
-           ------------------------------------------------------- */
-        function initOpticalCalibration() {
+        /* ----------------------------------------------------------
+           2. OPTICAL CALIBRATION DECK (FOCUS, LAMP, SHUTTER, GRID)
+           ---------------------------------------------------------- */
+        function initCalibrationDeck() {
           try {
             const focusSlider = document.getElementById('focusSlider');
-            const focusTarget = document.getElementById('focusTarget');
-            const focusTelemetry = document.getElementById('focusTelemetry');
-            const autoFocusBtn = document.getElementById('autoFocusBtn');
-            const lumenBtn = document.getElementById('lumenBoostToggle');
-            const lumenLabel = document.getElementById('lumenModeLabel');
-            const lumenBtnText = document.getElementById('lumenBtnText');
+            const focusZone = document.getElementById('focusProjectionZone');
+            const focusBadge = document.getElementById('focusBadge');
+            const lockFocusBtn = document.getElementById('lockFocusBtn');
+            const lampBtns = document.querySelectorAll('.lamp-btn');
+            const lumenReadout = document.getElementById('lumenReadout');
+            const gridToggleBtn = document.getElementById('gridToggleBtn');
+            const keystoneGrid = document.getElementById('keystoneGrid');
+            const shutterToggleBtn = document.getElementById('shutterToggleBtn');
+            const shutterLabel = document.getElementById('shutterLabel');
+            const lensAperture = document.getElementById('lensAperture');
+            const dlpWheel = document.getElementById('dlpWheel');
+            const chassisStatusText = document.getElementById('chassisStatusText');
 
-            if (!focusSlider || !focusTarget) return;
-
-            function applyFocus(val) {
-              const num = Number(val);
-              const defocus = (100 - num) / 100; // 0 = crisp, 1 = max blur
-              const blurPx = (defocus * 7.5).toFixed(2);
-              focusTarget.style.filter = num >= 98 ? 'blur(0px)' : `blur(${blurPx}px)`;
-
-              if (num >= 98) {
-                focusTelemetry.textContent = 'f/1.8 • FOCUS LOCKED';
-                focusTelemetry.className = 'px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/45 text-emerald-300 font-bold';
-                autoFocusBtn.classList.add('hidden');
+            function updateFocus(val) {
+              const v = Number(val);
+              const blurPx = (((100 - v) / 100) * 7.2).toFixed(2);
+              if (focusZone) {
+                focusZone.style.filter = v >= 98 ? 'blur(0px)' : `blur(${blurPx}px)`;
+              }
+              if (v >= 98) {
+                focusBadge.textContent = '100% LOCK';
+                focusBadge.className = 'px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/45 text-emerald-300 font-bold';
+                lockFocusBtn?.classList.add('hidden');
               } else {
-                focusTelemetry.textContent = `MANUAL DEFOCUS • ${num}%`;
-                focusTelemetry.className = 'px-2 py-0.5 rounded bg-xenon/15 border border-xenon/45 text-xenonLight font-bold';
-                autoFocusBtn.classList.remove('hidden');
+                focusBadge.textContent = `FOCUS ${v}%`;
+                focusBadge.className = 'px-2 py-0.5 rounded bg-xenon/15 border border-xenon/45 text-xenonBright font-bold';
+                lockFocusBtn?.classList.remove('hidden');
               }
             }
 
             // Smooth 0.9s Auto-Focus Lock Sequence on Page Load
-            let startVal = 42;
-            const startTime = performance.now();
-            const duration = 900;
-
-            function runAutoFocus(now) {
-              const elapsed = now - startTime;
-              const t = Math.min(1, elapsed / duration);
-              // Ease-out cubic
+            const startTs = performance.now();
+            function autoFocusStep(now) {
+              const t = Math.min(1, (now - startTs) / 900);
               const eased = 1 - Math.pow(1 - t, 3);
-              const current = Math.round(startVal + (100 - startVal) * eased);
-              focusSlider.value = current;
-              applyFocus(current);
-              if (t < 1) {
-                requestAnimationFrame(runAutoFocus);
-              }
+              const val = Math.round(42 + 58 * eased);
+              if (focusSlider) focusSlider.value = val;
+              updateFocus(val);
+              if (t < 1) requestAnimationFrame(autoFocusStep);
             }
-            requestAnimationFrame(runAutoFocus);
+            requestAnimationFrame(autoFocusStep);
 
-            focusSlider.addEventListener('input', (e) => {
-              applyFocus(e.target.value);
+            focusSlider?.addEventListener('input', (e) => updateFocus(e.target.value));
+            lockFocusBtn?.addEventListener('click', () => {
+              if (focusSlider) focusSlider.value = 100;
+              updateFocus(100);
             });
 
-            autoFocusBtn.addEventListener('click', () => {
-              focusSlider.value = 100;
-              applyFocus(100);
+            // Lamp Brightness Mode Selector
+            const lampConfig = {
+              eco: { mult: 0.72, label: 'ECO • 2800L', glow: '0 0 14px rgba(245,158,11,0.55)' },
+              cinema: { mult: 1.0, label: 'CINEMA • 3600L', glow: '0 0 24px rgba(251,191,36,0.9)' },
+              xenon: { mult: 1.55, label: 'XENON BOOST • 5000L', glow: '0 0 38px rgba(251,191,36,1)' }
+            };
+
+            lampBtns.forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const mode = btn.getAttribute('data-lamp') || 'cinema';
+                const cfg = lampConfig[mode];
+                if (!cfg) return;
+
+                lampIntensity = cfg.mult;
+                if (lumenReadout) lumenReadout.textContent = cfg.label;
+                if (lensAperture && lampPowerOn) lensAperture.style.boxShadow = cfg.glow;
+
+                lampBtns.forEach((b) => {
+                  b.className = 'lamp-btn py-1.5 rounded-lg text-slate-400 hover:text-white font-bold transition-all cursor-pointer';
+                });
+                btn.className = 'lamp-btn py-1.5 rounded-lg bg-xenon text-obsidian font-extrabold transition-all cursor-pointer';
+              });
             });
 
-            // Lumen Boost Toggle
-            lumenBtn?.addEventListener('click', () => {
-              xenonBoost = !xenonBoost;
-              document.body.classList.toggle('xenon-boost', xenonBoost);
-              lumenBtn.setAttribute('aria-pressed', String(xenonBoost));
-
-              if (xenonBoost) {
-                lumenLabel.textContent = 'XENON BOOST • 6,500 ANSI LM';
-                lumenBtnText.textContent = 'Xenon Active';
-                lumenBtn.classList.add('bg-xenon', 'text-obsidian', 'shadow-[0_0_22px_rgba(245,166,35,0.6)]');
-                lumenBtn.classList.remove('bg-obsidian', 'text-xenonLight');
+            // Test Pattern GRID Toggle
+            let gridActive = false;
+            gridToggleBtn?.addEventListener('click', () => {
+              gridActive = !gridActive;
+              keystoneGrid?.classList.toggle('hidden', !gridActive);
+              gridToggleBtn.setAttribute('aria-pressed', String(gridActive));
+              if (gridActive) {
+                gridToggleBtn.classList.add('bg-prismCyan', 'text-obsidian');
+                gridToggleBtn.classList.remove('bg-obsidian', 'text-prismCyan');
               } else {
-                lumenLabel.textContent = 'ECO • 3,200 ANSI LM';
-                lumenBtnText.textContent = 'Boost Lumens';
-                lumenBtn.classList.remove('bg-xenon', 'text-obsidian', 'shadow-[0_0_22px_rgba(245,166,35,0.6)]');
-                lumenBtn.classList.add('bg-obsidian', 'text-xenonLight');
+                gridToggleBtn.classList.remove('bg-prismCyan', 'text-obsidian');
+                gridToggleBtn.classList.add('bg-obsidian', 'text-prismCyan');
+              }
+            });
+
+            // Clickable Power / Lens-Shutter Switch
+            shutterToggleBtn?.addEventListener('click', () => {
+              lampPowerOn = !lampPowerOn;
+              shutterToggleBtn.setAttribute('aria-pressed', String(lampPowerOn));
+              if (lampPowerOn) {
+                shutterLabel.textContent = 'ON';
+                chassisStatusText.textContent = '3LCD • DLP LIVE';
+                dlpWheel?.classList.remove('shutter-closed');
+                if (focusZone) focusZone.style.opacity = '1';
+                if (lensAperture) {
+                  lensAperture.style.opacity = '1';
+                  lensAperture.style.boxShadow = '0 0 24px rgba(251,191,36,0.9)';
+                }
+              } else {
+                shutterLabel.textContent = 'SHUTTER';
+                chassisStatusText.textContent = 'LENS SHUTTER CLOSED';
+                dlpWheel?.classList.add('shutter-closed');
+                if (focusZone) focusZone.style.opacity = '0.32';
+                if (lensAperture) {
+                  lensAperture.style.opacity = '0.18';
+                  lensAperture.style.boxShadow = 'none';
+                }
               }
             });
           } catch (err) {
-            console.error('Optical calibration error:', err);
+            console.error('Calibration deck error:', err);
           }
         }
 
-        /* -------------------------------------------------------
-           MODULE 3: LIVE PROJECTOR THROW & SCREEN SIZE SIMULATOR
-           ------------------------------------------------------- */
-        function initThrowSimulator() {
+        /* ----------------------------------------------------------
+           3. COMMERCIAL ADVERTISEMENT VIDEO PLAYER CONTROLS
+           ---------------------------------------------------------- */
+        function initAdVideoPlayer() {
           try {
-            const venueBtns = document.querySelectorAll('.venue-btn');
-            const throwSlider = document.getElementById('throwSlider');
-            const distanceReadout = document.getElementById('distanceReadout');
-            const simFloorDist = document.getElementById('simFloorDist');
-            const simScreen = document.getElementById('simScreen');
-            const simInches = document.getElementById('simInches');
-            const simDimensions = document.getElementById('simDimensions');
-            const simThrowRatio = document.getElementById('simThrowRatio');
-            const simLumens = document.getElementById('simLumens');
-            const statDiag = document.getElementById('statDiag');
-            const statSeats = document.getElementById('statSeats');
-            const statLumens = document.getElementById('statLumens');
-            const simMatchTitle = document.getElementById('simMatchTitle');
-            const simMatchPrice = document.getElementById('simMatchPrice');
-            const simMatchNote = document.getElementById('simMatchNote');
-            const simWhatsAppBtn = document.getElementById('simWhatsAppBtn');
-            const simRoomStage = document.getElementById('simRoomStage');
-            const lightDarkBtn = document.getElementById('lightDarkBtn');
-            const lightBrightBtn = document.getElementById('lightBrightBtn');
-            const ambientLabel = document.getElementById('ambientLabel');
+            const video = document.getElementById('shopAdVideo');
+            const wrapper = document.getElementById('adVideoWrapper');
+            const playPauseBtn = document.getElementById('adPlayPauseBtn');
+            const muteBtn = document.getElementById('adMuteBtn');
+            const fsBtn = document.getElementById('adFullscreenBtn');
+            const timecode = document.getElementById('adTimecode');
+            if (!video) return;
 
-            if (!throwSlider || !simScreen) return;
+            function fmtTime(sec) {
+              if (!isFinite(sec)) return '00:00';
+              const m = Math.floor(sec / 60);
+              const s = Math.floor(sec % 60);
+              return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            }
 
-            let currentVenue = 'home';
-            let isBrightRoom = false;
+            video.addEventListener('timeupdate', () => {
+              if (timecode) {
+                timecode.textContent = `${fmtTime(video.currentTime)} / ${fmtTime(video.duration || 15)}`;
+              }
+            });
 
-            const venuePresets = {
-              home: { name: 'Home Cinema', defaultDist: 12, ratio: 1.48, baseSeats: '6–15 Guests' },
-              office: { name: 'Office / Classroom', defaultDist: 10, ratio: 1.55, baseSeats: '15–40 People' },
-              hall: { name: 'Wedding Hall / Church', defaultDist: 24, ratio: 1.42, baseSeats: '100–400+ Guests' }
+            playPauseBtn?.addEventListener('click', () => {
+              if (video.paused) {
+                video.play().catch(() => {});
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+              } else {
+                video.pause();
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+              }
+            });
+
+            muteBtn?.addEventListener('click', () => {
+              video.muted = !video.muted;
+              muteBtn.innerHTML = video.muted
+                ? '<i class="fas fa-volume-xmark"></i>'
+                : '<i class="fas fa-volume-high text-xenonBright"></i>';
+            });
+
+            fsBtn?.addEventListener('click', () => {
+              const target = wrapper || video;
+              if (document.fullscreenElement) {
+                document.exitFullscreen().catch(() => {});
+              } else if (target.requestFullscreen) {
+                target.requestFullscreen().catch(() => {});
+              } else if (video.webkitEnterFullscreen) {
+                video.webkitEnterFullscreen();
+              }
+            });
+          } catch (err) {
+            console.error('Ad video player error:', err);
+          }
+        }
+
+        /* ----------------------------------------------------------
+           4. OPTICAL THROW LAB (THROW DISTANCE & SCREEN SIMULATOR)
+           ---------------------------------------------------------- */
+        function initThrowLab() {
+          try {
+            const venuePills = document.querySelectorAll('.venue-pill');
+            const slider = document.getElementById('throwSlider');
+            const distLabel = document.getElementById('throwDistanceLabel');
+            const miniDist = document.getElementById('simMiniDist');
+            const screenEl = document.getElementById('simProjectedScreen');
+            const diagDisplay = document.getElementById('simDiagDisplay');
+            const feetDisplay = document.getElementById('simFeetDisplay');
+            const ratioReadout = document.getElementById('simRatioReadout');
+            const lumenReadout = document.getElementById('simLumenReadout');
+            const catTitle = document.getElementById('simCategoryTitle');
+            const catDesc = document.getElementById('simCategoryDesc');
+            const priceTag = document.getElementById('simPriceTag');
+            const waLink = document.getElementById('simWhatsAppLink');
+            const stageBox = document.getElementById('simStageBox');
+            const darkBtn = document.getElementById('darkRoomBtn');
+            const brightBtn = document.getElementById('brightRoomBtn');
+            const ambientText = document.getElementById('ambientModeText');
+
+            if (!slider || !screenEl) return;
+
+            let venue = 'home';
+            let bright = false;
+
+            const presets = {
+              home: { name: 'Home Cinema', dist: 12, ratio: 1.48 },
+              office: { name: 'Office / Classroom', dist: 10, ratio: 1.55 },
+              hall: { name: 'Wedding Hall & Church', dist: 24, ratio: 1.42 }
             };
 
-            function updateSimulator() {
-              const distFt = Number(throwSlider.value);
-              const preset = venuePresets[currentVenue];
+            function update() {
+              const ft = Number(slider.value);
+              const p = presets[venue];
+              const wFt = ft / p.ratio;
+              const hFt = wFt * (9 / 16);
+              const diag = Math.min(300, Math.max(60, Math.round(Math.sqrt(wFt * wFt + hFt * hFt) * 12)));
 
-              // Calculate 16:9 projected width & diagonal in inches
-              const widthFt = distFt / preset.ratio;
-              const heightFt = widthFt * (9 / 16);
-              const diagInches = Math.min(300, Math.max(60, Math.round(Math.sqrt(widthFt * widthFt + heightFt * heightFt) * 12)));
+              let lumens = 3200;
+              if (venue === 'hall' || diag >= 180) lumens = bright ? 6000 : 5000;
+              else if (diag >= 120) lumens = bright ? 4500 : 3600;
+              else lumens = bright ? 3600 : 3000;
 
-              // Recommended ANSI Lumens based on size + room lighting
-              let recLumens = 3200;
-              if (diagInches >= 180 || currentVenue === 'hall') {
-                recLumens = isBrightRoom ? 6000 : 5000;
-              } else if (diagInches >= 120) {
-                recLumens = isBrightRoom ? 4500 : 3500;
-              } else {
-                recLumens = isBrightRoom ? 3600 : 3000;
-              }
-
-              // Match best Dream Focus Package
               let match = {
                 title: 'Premium Home Cinema (SONY / DELL)',
                 price: '₹15,000+',
-                note: `High dynamic contrast calibrated for a ${diagInches}" screen at ${distFt} ft throw distance.`
+                desc: `Optimal contrast and color accuracy for your ${diag}" projection wall at ${ft} ft.`
               };
 
-              if (currentVenue === 'hall' || diagInches >= 175 || recLumens >= 5000) {
+              if (venue === 'hall' || diag >= 175 || lumens >= 5000) {
                 match = {
-                  title: 'High-Lumen Venues (HITACHI / CASIO LASER)',
-                  price: '₹16,000+',
-                  note: `Heavy-duty ${recLumens.toLocaleString()}+ ANSI Lumen power to keep your ${diagInches}" projection vivid across large halls.`
-                };
-              } else if (currentVenue === 'office' && diagInches <= 145) {
-                match = {
-                  title: 'Office & Classroom Models (EPSON / PANASONIC)',
-                  price: '₹4,000+',
-                  note: `Sharp text & bright daylight readability for a ${diagInches}" boardroom or classroom screen (includes free remote & cable).`
-                };
-              }
-
-              // Update UI text readouts
-              distanceReadout.textContent = `${distFt} ft`;
-              simFloorDist.textContent = `${distFt} FT`;
-              simInches.textContent = `${diagInches}"`;
-              simDimensions.textContent = `${widthFt.toFixed(1)} ft × ${heightFt.toFixed(1)} ft`;
-              simThrowRatio.textContent = `${preset.ratio}:1`;
-              simLumens.textContent = `${recLumens.toLocaleString()}+ ANSI LM`;
-              statDiag.textContent = `${diagInches} in`;
-              statLumens.textContent = `${recLumens.toLocaleString()}+ LM`;
-
-              // Dynamic audience estimate
-              if (diagInches < 95) statSeats.textContent = '4–12 Guests';
-              else if (diagInches < 145) statSeats.textContent = '12–45 Guests';
-              else if (diagInches < 210) statSeats.textContent = '50–150 Guests';
-              else statSeats.textContent = '150–400+ Guests';
-
-              // Scale visual projected screen smoothly between 36% and 88% width
-              const scalePercent = 36 + ((diagInches - 60) / (300 - 60)) * 52;
-              simScreen.style.width = `${scalePercent.toFixed(1)}%`;
-
-              // Ambient room lighting styling
-              if (isBrightRoom) {
-                simRoomStage.style.background = 'radial-gradient(circle at 50% 35%, #334155 0%, #1E293B 68%, #0F172A 100%)';
-                simScreen.style.boxShadow = '0 0 38px rgba(0, 229, 255, 0.35)';
-                ambientLabel.textContent = 'Bright Room (Needs Higher Lumens)';
-              } else {
-                simRoomStage.style.background = 'radial-gradient(circle at 50% 42%, #131926 0%, #05070B 78%)';
-                simScreen.style.boxShadow = '0 0 60px rgba(245, 166, 35, 0.48)';
-                ambientLabel.textContent = 'Dark Cinema Room (Best Contrast)';
-              }
-
-              // Update Matched Package Box
-              simMatchTitle.textContent = match.title;
-              simMatchPrice.textContent = match.price;
-              simMatchNote.textContent = match.note;
-
-              // Build 1-Click Pre-Filled WhatsApp URL
-              const lightText = isBrightRoom ? 'Bright Room' : 'Dark Room';
-              const waText = `Hi DREAM FOCUS PROJECTORS, I used your Throw Simulator:%0A- Venue: ${encodeURIComponent(preset.name)}%0A- Throw Distance: ${distFt} ft%0A- Target Screen: ${diagInches} inch (${widthFt.toFixed(1)}ft x ${heightFt.toFixed(1)}ft)%0A- Lighting: ${encodeURIComponent(lightText)}%0A- Matched Package: ${encodeURIComponent(match.title)} (${encodeURIComponent(match.price)})%0APlease share available models and pricing!`;
-              simWhatsAppBtn.href = `https://wa.me/918508550847?text=${waText}`;
-            }
-
-            venueBtns.forEach((btn) => {
-              btn.addEventListener('click', () => {
-                venueBtns.forEach((b) => {
-                  b.classList.remove('border-xenon', 'bg-xenon/15', 'text-xenonLight');
-                  b.classList.add('border-white/10', 'bg-obsidian/70', 'text-slate-300');
-                });
-                btn.classList.add('border-xenon', 'bg-xenon/15', 'text-xenonLight');
-                btn.classList.remove('border-white/10', 'bg-obsidian/70', 'text-slate-300');
-
-                currentVenue = btn.getAttribute('data-venue') || 'home';
-                throwSlider.value = venuePresets[currentVenue].defaultDist;
-                updateSimulator();
-              });
-            });
-
-            throwSlider.addEventListener('input', updateSimulator);
-
-            lightDarkBtn?.addEventListener('click', () => {
-              isBrightRoom = false;
-              lightDarkBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-xenon text-obsidian transition-all cursor-pointer';
-              lightBrightBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all cursor-pointer';
-              updateSimulator();
-            });
-
-            lightBrightBtn?.addEventListener('click', () => {
-              isBrightRoom = true;
-              lightBrightBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-laserCyan text-obsidian transition-all cursor-pointer';
-              lightDarkBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all cursor-pointer';
-              updateSimulator();
-            });
-
-            // Initialize default state
-            updateSimulator();
-          } catch (err) {
-            console.error('Simulator error:', err);
-          }
-        }
-
-        /* -------------------------------------------------------
-           MODULE 4: INTERACTIVE CHIP-LEVEL REPAIR LAB & BOOKING
-           ------------------------------------------------------- */
-        function initRepairLab() {
-          try {
-            const chips = document.querySelectorAll('.symptom-chip');
-            const diagTitle = document.getElementById('diagTitle');
-            const diagProcedure = document.getElementById('diagProcedure');
-            const diagComponent = document.getElementById('diagComponent');
-            const diagTurnaround = document.getElementById('diagTurnaround');
-            const problemField = document.getElementById('srv-problem');
-            const syncTag = document.getElementById('syncTag');
-            const bookingForm = document.getElementById('bookingForm');
-            const formFeedback = document.getElementById('formFeedback');
-
-            const symptomData = {
-              dim: {
-                title: 'Optical Path & Lens Alignment',
-                component: 'Optical Prism / Lens / Polarizer',
-                turnaround: 'EST. TURNAROUND: SAME DAY / 24 HRS',
-                procedure: 'Full ultrasonic lens cleaning, optical prism dust extraction, polarizer inspection, and lamp lumen output verification to restore razor-sharp clarity.',
-                prefill: 'Dim or blurry projection picture — requesting optical prism cleaning & brightness checkup.'
-              },
-              power: {
-                title: 'Power Supply & Ballast Chip-Level Repair',
-                component: 'SMPS Power Board / Lamp Ballast IC',
-                turnaround: 'EST. TURNAROUND: 24 – 48 HRS',
-                procedure: 'Board-level voltage rail testing, ballast MOSFET/capacitor replacement, and thermal fuse restoration for dead units or blinking red status LEDs.',
-                prefill: 'Projector not powering on / red indicator light blinking — need ballast & power board diagnosis.'
-              },
-              heat: {
-                title: 'Thermal Duct & Cooling Fan Overhaul',
-                component: 'Blower Fans / Thermal Sensors / Air Filter',
-                turnaround: 'EST. TURNAROUND: SAME DAY',
-                procedure: 'Complete dust teardown, intake fan RPM calibration, thermal sensor verification, and fresh cooling duct service to eliminate auto-shutdowns.',
-                prefill: 'Projector overheating and shutting down automatically after a few minutes.'
-              },
-              dots: {
-                title: 'DMD Chip, Color Wheel & Mainboard Service',
-                component: 'DLP DMD Chip / Color Wheel / LCD Panel',
-                turnaround: 'EST. TURNAROUND: 1 – 2 DAYS',
-                procedure: 'Precision replacement of failing DLP DMD chips (causing white/black starry dots), color wheel realignment, or mainboard video IC reballing.',
-                prefill: 'Seeing white dots, stuck pixels, or vertical color lines on the projected image.'
-              },
-              lamp: {
-                title: 'Original Lamp Module Replacement',
-                component: 'OEM Lamp Assembly & Igniter Circuit',
-                turnaround: 'EST. TURNAROUND: 1 – 2 HOURS',
-                procedure: 'Genuine replacement bulb installation, lamp-hour counter reset, ballast ignition testing, and full 30-minute thermal burn-in check.',
-                prefill: 'Lamp warning indicator on / bulb fused — need original replacement lamp quote.'
-              }
-            };
-
-            chips.forEach((chip) => {
-              chip.addEventListener('click', () => {
-                const key = chip.getAttribute('data-symptom');
-                const info = symptomData[key];
-                if (!info) return;
-
-                chips.forEach((c) => {
-                  c.classList.remove('border-laserCyan', 'bg-laserCyan/15', 'text-laserCyan');
-                  c.classList.add('border-white/12', 'bg-aluminum', 'text-slate-300');
-                });
-                chip.classList.add('border-laserCyan', 'bg-laserCyan/15', 'text-laserCyan');
-                chip.classList.remove('border-white/12', 'bg-aluminum', 'text-slate-300');
-
-                diagTitle.textContent = info.title;
-                diagProcedure.textContent = info.procedure;
-                diagComponent.textContent = info.component;
-                diagTurnaround.textContent = info.turnaround;
-
-                if (problemField) {
-                  problemField.value = info.prefill;
-                  problemField.classList.remove('field-synced');
-                  void problemField.offsetWidth; // trigger reflow for animation replay
-                  problemField.classList.add('field-synced');
-                  if (syncTag) syncTag.classList.remove('hidden');
-                }
-              });
-            });
-
-            // WhatsApp Service Booking Submission (No alert/confirm)
-            bookingForm?.addEventListener('submit', (e) => {
-              e.preventDefault();
-              const name = (document.getElementById('srv-name')?.value || '').trim();
-              const brand = (document.getElementById('srv-brand')?.value || '').trim();
-              const problem = (document.getElementById('srv-problem')?.value || '').trim();
-
-              if (!name || !brand || !problem) {
-                if (formFeedback) {
-                  formFeedback.textContent = 'Please fill in your name, model/brand, and problem details.';
-                  formFeedback.className = 'text-xs font-mono px-3 py-2 rounded-lg bg-rose-500/15 border border-rose-400/35 text-rose-300';
-                }
-                return;
-              }
-
-              const message = `Hi DREAM FOCUS PROJECTORS,%0A%0A*Service Request Booking:*%0A- *Name:* ${encodeURIComponent(name)}%0A- *Model/Brand:* ${encodeURIComponent(brand)}%0A- *Problem:* ${encodeURIComponent(problem)}`;
-              window.open(`https://wa.me/918508550847?text=${message}`, '_blank', 'noopener,noreferrer');
-
-              if (formFeedback) {
-                formFeedback.textContent = 'Opening WhatsApp with your service ticket details...';
-                formFeedback.className = 'text-xs font-mono px-3 py-2 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-300';
-              }
-            });
-          } catch (err) {
-            console.error('Repair lab error:', err);
-          }
-        }
-
-        /* -------------------------------------------------------
-           MODULE 5: SUBTLE DESKTOP 3D TILT ON CATALOG CARDS
-           ------------------------------------------------------- */
-        function initCardTilt() {
-          try {
-            if (window.matchMedia('(pointer: coarse)').matches) return; // Keep touch devices rock-solid
-            const cards = document.querySelectorAll('.tilt-card');
-            cards.forEach((card) => {
-              card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = (e.clientX - rect.left) / rect.width - 0.5;
-                const y = (e.clientY - rect.top) / rect.height - 0.5;
-                const rotateY = (x * 7).toFixed(2);
-                const rotateX = (-y * 7).toFixed(2);
-                card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-              });
-              card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-              });
-            });
-          } catch (err) {
-            console.error('Card tilt error:', err);
-          }
-        }
-
-        // Boot all studio modules once DOM is ready
-        window.addEventListener('DOMContentLoaded', () => {
-          initProjectorCanvas();
-          initOpticalCalibration();
-          initThrowSimulator();
-          initRepairLab();
-          initCardTilt();
-        });
-      })();
-    </script>
-</body>
-</html>
-```
+                  title: 'High-Lumen Venues (HITACHI / C
